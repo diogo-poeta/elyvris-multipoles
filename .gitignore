@@ -1,0 +1,14 @@
+# Large third-party data: MENP's clone (about 150 MB of demo fields) and the
+# converted .npz copies (about 300 MB). Recreate them with tools/get_menp_demo.sh.
+third_party/MENP/
+tests/data/
+
+__pycache__/
+*.pyc
+
+# Build files of the editable install (pip install -e .)
+*.egg-info/
+build/
+
+# Private drafts (e.g. emails); never part of the published code
+drafts/

@@ -1,0 +1,68 @@
+GPU (CuPy): True
+sphere: grid (30, 30, 30, 51), origin on grid: False
+disk: grid (51, 51, 22, 31), origin on grid: False
+
+[1] exactME port vs MENP demo_exact.csv (sphere, x-pol): max relative difference per column
+   Cp    4.2e-05
+   Cm    3.5e-05
+   CQe   4.0e-05
+   CQm   3.9e-05
+   Csum  3.5e-05
+[1] toroidalME port vs MENP demo_toroidal.csv (disk, x-pol):
+   Cp    3.7e-05
+   CT    2.0e-05
+   Cm    2.8e-05
+   CQe   2.3e-05
+   CQm   2.2e-05
+   Csum  3.7e-05
+
+[2] sphere, exactME: rotate 90 deg about z. Max relative change of each cross-section
+    (a correct code gives ~1e-15). MENP as written | with Q^m_xz corrected:
+    Cp     1.04e-15 |  1.04e-15
+    Cm     7.57e-16 |  7.57e-16
+    CQe    1.26e-15 |  1.26e-15
+    CQm    1.64e+01 |  8.42e-16
+    Csum   1.57e-01 |  9.79e-16
+    worst wavelength 562 nm: C_Qm MENP 8.98e+03 nm^2 vs correct 1.47e+04 nm^2 (total 3.62e+04 nm^2; error = 16 % of total)
+
+[2] sphere, exactME: rotate 90 deg about x. Max relative change of each cross-section
+    (a correct code gives ~1e-15). MENP as written | with Q^m_xz corrected:
+    Cp     1.46e-15 |  1.46e-15
+    Cm     1.90e-15 |  1.90e-15
+    CQe    3.49e-15 |  3.49e-15
+    CQm    1.48e+00 |  6.11e-15
+    Csum   5.04e-05 |  8.37e-16
+    worst wavelength 769 nm: C_Qm MENP 11.8 nm^2 vs correct 4.74 nm^2 (total 3.09e+05 nm^2; error = 0.0023 % of total)
+
+[2] sphere, exactME: rotate 90 deg about y. Max relative change of each cross-section
+    (a correct code gives ~1e-15). MENP as written | with Q^m_xz corrected:
+    Cp     1.09e-15 |  1.09e-15
+    Cm     8.80e-16 |  8.80e-16
+    CQe    3.53e-15 |  3.53e-15
+    CQm    5.85e-12 |  3.90e-14
+    Csum   2.79e-12 |  9.79e-16
+    worst wavelength 571 nm: C_Qm MENP 4.61e+04 nm^2 vs correct 4.61e+04 nm^2 (total 9.23e+04 nm^2; error = 1.5e-10 % of total)
+
+[2] sphere, toroidalME: rotate 90 deg about z. Max relative change of each cross-section
+    (a correct code gives ~1e-15). MENP as written | with Q^m_xz corrected:
+    Cp     1.87e-15 |  1.87e-15
+    CT     1.12e-15 |  1.12e-15
+    Cm     8.26e-16 |  8.26e-16
+    CQe    1.40e-15 |  1.40e-15
+    CQm    1.62e+01 |  8.95e-16
+    Csum   1.60e-01 |  1.12e-15
+    CpT    1.87e-15 |  1.87e-15
+    worst wavelength 562 nm: C_Qm MENP 1.01e+04 nm^2 vs correct 1.66e+04 nm^2 (total 4.08e+04 nm^2; error = 16 % of total)
+    at the ED dip (543 nm): C_D 1.16e+03, C_Qm MENP 2.01e+03 vs correct 3.22e+03 nm^2
+
+[2] disk, toroidalME: rotate 90 deg about z. Max relative change of each cross-section
+    (a correct code gives ~1e-15). MENP as written | with Q^m_xz corrected:
+    Cp     5.13e-16 |  5.13e-16
+    CT     5.84e-16 |  5.84e-16
+    Cm     5.24e-16 |  5.24e-16
+    CQe    4.58e-15 |  4.58e-15
+    CQm    1.56e+00 |  1.00e-15
+    Csum   1.16e+00 |  8.23e-16
+    CpT    9.19e-16 |  9.19e-16
+    worst wavelength 622 nm: C_Qm MENP 7.74e+04 nm^2 vs correct 3.08e+04 nm^2 (total 5.78e+04 nm^2; error = 81 % of total)
+    at the ED dip (635 nm): C_D 7.28e+03, C_Qm MENP 6.95e+04 vs correct 2.77e+04 nm^2

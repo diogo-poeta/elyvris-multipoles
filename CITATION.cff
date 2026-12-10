@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and cite MENP, on which it is based."
+title: "elyvris-multipoles: multipole analysis of light scattering by a single particle, from solver field exports"
+type: software
+authors:
+  - family-names: Poeta
+    given-names: Diogo
+    orcid: "https://orcid.org/0009-0002-1451-5147"
+version: 0.1.0.dev0
+license: MIT
+repository-code: "https://github.com/diogo-poeta/elyvris-multipoles"
+keywords:
+  - nanophotonics
+  - multipole expansion
+  - anapole
+  - toroidal dipole
+  - Mie theory
+  - GPU
+references:
+  - type: article
+    title: "MENP: an open-source MATLAB implementation of multipole expansion for nanophotonics"
+    authors:
+      - family-names: Hinamoto
+        given-names: Tatsuki
+      - family-names: Fujii
+        given-names: Minoru
+    journal: "OSA Continuum"
+    volume: 4
+    issue: 5
+    start: 1640
+    end: 1648
+    year: 2021
+    doi: "10.1364/OSAC.425189"

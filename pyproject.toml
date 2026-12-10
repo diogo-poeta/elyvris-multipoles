@@ -1,0 +1,34 @@
+# How Python installs elyvris-multipoles (decision D5, 4 Dec 2026: local editable install first).
+#
+# Editable install from a clone, in the project folder:
+#     pip install -e .
+#   -e   editable: Python reads elyvris_multipoles/ from this folder, so code changes take
+#        effect at once, with no reinstall.
+# Undo with:  pip uninstall elyvris-multipoles
+#
+# Licence (D1, decided 4 Dec 2026): MIT. LICENSE is Diogo's notice; MENP's own MIT notice
+# (third_party/MENP_LICENSE.txt) goes with every copy too, for the parts translated from MENP.
+# Name (D6, decided 5 Dec 2026): elyvris-multipoles, imported as elyvris_multipoles (was menp2).
+# Not published yet (PLAN.md §9).
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elyvris-multipoles"            # D6; the import name is elyvris_multipoles
+version = "0.1.0.dev0"
+description = "Multipole analysis of light scattering by a single particle, from solver field exports (based on MENP)"
+readme = "elyvris_multipoles/README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Diogo Poeta", email = "diogo.poeta@proton.me" }]
+license = "MIT"                        # SPDX form (PEP 639; needs setuptools >= 77)
+license-files = ["LICENSE", "third_party/MENP_LICENSE.txt"]
+dependencies = ["numpy", "scipy"]
+
+[project.optional-dependencies]
+gpu = ["cupy-cuda12x"]                 # CUDA GPU; without it elyvris_multipoles runs on the CPU with NumPy
+h5 = ["h5py"]                          # MEEP .h5 files and Lumerical MATLAB v7.3 files
+
+[tool.setuptools]
+packages = ["elyvris_multipoles"]     # only the package: not reference/, tests/, tools/, study/

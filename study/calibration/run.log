@@ -1,0 +1,33 @@
+1/627 spheres, 3 s; last: n=2.0+0.0i in n_m=1.0, r=50 nm, 33552 grid points, quadrature error 2.4e-15
+21/627 spheres, 18 s; last: n=2.0+0.02i in n_m=1.0, r=75 nm, 4096 grid points, quadrature error 5.3e-15
+41/627 spheres, 35 s; last: n=2.0+0.1i in n_m=1.0, r=100 nm, 4096 grid points, quadrature error 8.4e-14
+61/627 spheres, 55 s; last: n=2.5+0.0i in n_m=1.0, r=125 nm, 33552 grid points, quadrature error 3.7e-13
+81/627 spheres, 76 s; last: n=2.5+0.02i in n_m=1.0, r=150 nm, 4096 grid points, quadrature error 2.2e-12
+101/627 spheres, 104 s; last: n=2.5+0.1i in n_m=1.0, r=175 nm, 4913 grid points, quadrature error 1.8e-12
+121/627 spheres, 139 s; last: n=3.0+0.0i in n_m=1.0, r=200 nm, 33552 grid points, quadrature error 2.3e-14
+141/627 spheres, 181 s; last: n=3.0+0.02i in n_m=1.0, r=225 nm, 9261 grid points, quadrature error 1.3e-14
+161/627 spheres, 233 s; last: n=3.0+0.1i in n_m=1.0, r=250 nm, 10648 grid points, quadrature error 1.8e-14
+181/627 spheres, 299 s; last: n=3.5+0.0i in n_m=1.0, r=275 nm, 33552 grid points, quadrature error 4.2e-14
+201/627 spheres, 381 s; last: n=3.5+0.02i in n_m=1.0, r=300 nm, 19683 grid points, quadrature error 2.7e-14
+221/627 spheres, 447 s; last: n=3.5+0.1i in n_m=1.33, r=50 nm, 4096 grid points, quadrature error 2.2e-15
+241/627 spheres, 464 s; last: n=4.0+0.0i in n_m=1.33, r=75 nm, 33552 grid points, quadrature error 3.6e-14
+261/627 spheres, 481 s; last: n=4.0+0.02i in n_m=1.33, r=100 nm, 4913 grid points, quadrature error 1.2e-13
+281/627 spheres, 501 s; last: n=4.0+0.1i in n_m=1.33, r=125 nm, 5832 grid points, quadrature error 5.9e-14
+301/627 spheres, 529 s; last: n=4.5+0.0i in n_m=1.33, r=150 nm, 33552 grid points, quadrature error 1.4e-14
+321/627 spheres, 560 s; last: n=4.5+0.02i in n_m=1.33, r=175 nm, 12167 grid points, quadrature error 1.1e-14
+341/627 spheres, 600 s; last: n=4.5+0.1i in n_m=1.33, r=200 nm, 15625 grid points, quadrature error 1.7e-14
+361/627 spheres, 654 s; last: Si (MENP demo) in n_m=1.33, r=225 nm, 33552 grid points, quadrature error 1.9e-14
+381/627 spheres, 713 s; last: n=2.0+0.0i in n_m=1.33, r=275 nm, 6859 grid points, quadrature error 7.9e-11
+401/627 spheres, 788 s; last: n=2.0+0.02i in n_m=1.33, r=300 nm, 8000 grid points, quadrature error 9.9e-12
+421/627 spheres, 876 s; last: n=2.0+0.1i in n_m=1.5, r=50 nm, 33552 grid points, quadrature error 6.6e-15
+441/627 spheres, 892 s; last: n=2.5+0.0i in n_m=1.5, r=75 nm, 4096 grid points, quadrature error 3.4e-13
+461/627 spheres, 908 s; last: n=2.5+0.02i in n_m=1.5, r=100 nm, 4096 grid points, quadrature error 5.3e-12
+481/627 spheres, 928 s; last: n=2.5+0.1i in n_m=1.5, r=125 nm, 33552 grid points, quadrature error 3.8e-11
+501/627 spheres, 950 s; last: n=3.0+0.0i in n_m=1.5, r=150 nm, 5832 grid points, quadrature error 1.7e-12
+521/627 spheres, 978 s; last: n=3.0+0.02i in n_m=1.5, r=175 nm, 6859 grid points, quadrature error 3.7e-12
+541/627 spheres, 1013 s; last: n=3.0+0.1i in n_m=1.5, r=200 nm, 33552 grid points, quadrature error 9.1e-13
+561/627 spheres, 1057 s; last: n=3.5+0.0i in n_m=1.5, r=225 nm, 12167 grid points, quadrature error 1.7e-14
+581/627 spheres, 1112 s; last: n=3.5+0.02i in n_m=1.5, r=250 nm, 13824 grid points, quadrature error 1.1e-14
+601/627 spheres, 1181 s; last: n=3.5+0.1i in n_m=1.5, r=275 nm, 33552 grid points, quadrature error 8.0e-15
+621/627 spheres, 1267 s; last: n=4.0+0.0i in n_m=1.5, r=300 nm, 24389 grid points, quadrature error 1.4e-14
+done: 627 spheres, 3175 candidate dips, 774 truth minima, 1315 s; worst quadrature error 2.4e-09

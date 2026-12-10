@@ -1,0 +1,13 @@
+ w (nm)  paper   dip total  dip Cp   total - paper   indicator
+   145     356      357.8     354.5        +1.8        strong at 354.5 nm, Cp depth 0.059
+   150     359      363.1     360.6        +4.1        strong at 360.6 nm, Cp depth 0.051
+   155     363      365.7     363.1        +2.7        strong at 363.1 nm, Cp depth 0.055
+   160     367      371.6     369.6        +4.6        strong at 369.6 nm, Cp depth 0.057
+   165     373      374.4     372.3        +1.4        strong at 372.3 nm, Cp depth 0.058
+   170     377      380.5     378.7        +3.5        strong at 378.7 nm, Cp depth 0.068
+   175     380      383.2     381.6        +3.2        strong at 381.6 nm, Cp depth 0.068
+   180     383      389.6     388.2        +6.6        strong at 388.2 nm, Cp depth 0.080
+   190    none      398.6     397.6         -          weak at 397.6 nm, Cp depth 0.118
+
+Slope d(lambda)/dw: ours 0.88, paper 0.81 (nm of wavelength per nm of width)
+Mean offset ours - paper: +3.5 nm, spread (std) 1.5 nm

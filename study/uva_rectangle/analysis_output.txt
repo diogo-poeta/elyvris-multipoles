@@ -1,0 +1,28 @@
+Paper (Fig. 2c): dip of the total at 366.5 nm
+
+ cell (nm)  dip total  dip Cp(exact)  dip flux  dip total, MENP formulas (E1)
+    10.0      375.2        372.7       375.2       375.2
+     6.7      372.0        369.8       372.0       372.0
+     5.0      371.6        369.6       371.6       371.6
+  extrapolated to zero cell size (straight line in cell size): dip total 367.5 nm
+  extrapolated to zero cell size (straight line in cell size): dip Cp 365.8 nm
+
+Finest grid (5.0 nm) at the dip, 371.9 nm (nm^2):
+  Csum       66758.01
+  Cp          6027.39
+  Cp_only    32547.82
+  CT         35028.42
+  Cm         29890.54
+  CQe        17382.00
+  CQm        13458.07
+  flux       66786.36
+  E1 effect on Csum at the dip: +0.00 %; largest anywhere: 0.00 %
+  CQm: ours 13458.073, MENP formulas 13458.073 nm^2
+
+Anapole indicator (finest grid):
+  STRONG: ED-channel suppression with p-T cancellation at 369.6 nm (band 368.0-369.6 nm)
+  [yes] A  Cp dip, 0.0572 of the neighbouring peaks
+  [yes] B1 cancellation ratio |D|/max(|p|,|kT|) = 0.21 at 368.0 nm
+  [yes] B2 phase arg p - arg(-ikT) = +0.30 rad at the dip
+  [yes] D  toroidal split error delta = 0.12
+        C_D dip at 368.0 nm

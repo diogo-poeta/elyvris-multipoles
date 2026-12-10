@@ -1,0 +1,5 @@
+# MEEP field files (~85 MB each) and run logs: regenerate with meep_rectangle.py
+*.npz
+log_*.txt
+sweep/
+__pycache__/

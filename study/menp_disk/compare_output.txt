@@ -1,0 +1,57 @@
+Lumerical = MENP's demo export (their FDTD), MEEP = ours; multipoles from elyvris_multipoles for both.
+
+ source            dip of sum  dip of exact Cp  dip of MEEP flux   indicator
+ Lumerical (MENP)     634.9       634.1            -          strong at 634.1 nm
+ MEEP 10.0 nm          640.6       639.6          640.6       strong at 639.6 nm
+ MEEP  5.0 nm          646.8       645.7          646.8       strong at 645.7 nm
+ MEEP  3.3 nm          637.9       636.8          638.0       strong at 636.8 nm
+
+Spectra, MEEP 3.3 nm vs Lumerical, at Lumerical's wavelengths (relative difference):
+  Csum  median   2.8 %, largest  22.2 % at 628 nm
+  Cp    median   3.1 %, largest  55.2 % at 628 nm
+  Cm    median   5.7 %, largest   5.9 % at 635 nm
+  CQe   median  86.8 %, largest  97.7 % at 750 nm
+  CQm   median   6.4 %, largest  84.9 % at 750 nm
+  CT    median   4.7 %, largest  28.3 % at 684 nm
+
+Field E inside the disk (4804 points of Lumerical's grid), MEEP 10.0 nm:
+  lambda (nm)   |a|    arg a (rad)   difference after a   difference of |E|
+    550.0     1.068   +1.192            5.3 %                7.9 %
+    565.1     1.060   +1.131            5.0 %                7.2 %
+    581.0     1.071   +1.077            5.6 %                8.2 %
+    597.8     1.083   +1.020            6.2 %                9.4 %
+    615.7     1.080   +0.947            6.7 %                9.5 %
+    634.6     1.036   +0.868            7.1 %                7.2 %
+    654.8     0.973   +0.857            6.8 %                6.6 %
+    676.2     0.962   +0.878            5.9 %                6.5 %
+    699.2     0.975   +0.878            4.8 %                4.9 %
+    723.7     0.982   +0.871            3.7 %                3.7 %
+    750.0     0.951   +0.851            5.5 %                6.9 %
+
+Field E inside the disk (4804 points of Lumerical's grid), MEEP 5.0 nm:
+  lambda (nm)   |a|    arg a (rad)   difference after a   difference of |E|
+    550.0     1.037   +1.159            8.8 %                8.7 %
+    565.1     1.085   +1.124            9.0 %               11.2 %
+    581.0     1.117   +1.066            9.3 %               13.3 %
+    597.8     1.153   +0.982           10.5 %               16.1 %
+    615.7     1.172   +0.857           12.2 %               18.1 %
+    634.6     1.099   +0.695           13.8 %               14.9 %
+    654.8     0.934   +0.662           14.2 %               13.9 %
+    676.2     0.885   +0.764           13.1 %               16.7 %
+    699.2     0.919   +0.826           10.9 %               12.3 %
+    723.7     0.952   +0.842            8.9 %                8.5 %
+    750.0     0.960   +0.812            9.1 %                8.0 %
+
+Field E inside the disk (4804 points of Lumerical's grid), MEEP 3.3 nm:
+  lambda (nm)   |a|    arg a (rad)   difference after a   difference of |E|
+    550.0     1.036   +1.156            7.4 %                6.4 %
+    565.1     1.043   +1.179            4.5 %                5.8 %
+    581.0     1.038   +1.132            4.4 %                5.4 %
+    597.8     1.048   +1.078            4.7 %                6.3 %
+    615.7     1.049   +1.020            4.8 %                6.4 %
+    634.6     1.020   +0.960            4.8 %                4.9 %
+    654.8     0.983   +0.944            4.6 %                4.6 %
+    676.2     0.980   +0.942            4.1 %                4.3 %
+    699.2     0.990   +0.931            3.4 %                3.4 %
+    723.7     0.983   +0.912            3.2 %                3.4 %
+    750.0     0.971   +0.818            7.1 %                5.6 %

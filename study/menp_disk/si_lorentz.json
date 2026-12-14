@@ -1,0 +1,19 @@
+{
+  "eps_inf": 5.759469450767833,
+  "poles": [
+    {
+      "sigma": 0.10722488621867877,
+      "f0_per_um": 1.9890658292314367,
+      "gamma_per_um": 0.6231561649488797
+    },
+    {
+      "sigma": 6.162601275047949,
+      "f0_per_um": 2.781288116150949,
+      "gamma_per_um": 0.010000000000000016
+    }
+  ],
+  "max_abs_dn": 0.0005077679141316516,
+  "max_abs_dk": 0.0004622334710181076,
+  "max_rel_dk": 0.043517849907115824,
+  "source": "Lumerical index export in MENP's demo (Palik Si), tests/data/disk.npz"
+}

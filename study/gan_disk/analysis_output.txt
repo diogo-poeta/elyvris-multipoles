@@ -1,0 +1,11 @@
+MEEP (this study) vs Wang et al., arXiv:2111.08937 (Lumerical, 2.5 nm mesh). Wavelengths in nm.
+
+  D/H (nm)    cell  W_V peak  paper  dip flux  dip sum  dip Cp  indicator
+  268/100   10.0nm     455.0    450     589.9    585.4   454.5  strong at 454.5 (Cp dip depth 0.094)
+  268/100    5.0nm     451.6    450     635.1    674.5   451.7  strong at 451.7 (Cp dip depth 0.1)
+  298/75    10.0nm     448.4    450     460.7    460.6   452.9  weak at 452.9 (Cp dip depth 0.14)
+  298/75     5.0nm     452.0    450     464.3    464.2   456.4  weak at 456.4 (Cp dip depth 0.13)
+  346/50    10.0nm     452.5    450     468.4    468.1   456.9  weak at 456.9 (Cp dip depth 0.22)
+  346/50     5.0nm     455.8    450     471.6    471.2   460.6  weak at 460.6 (Cp dip depth 0.22)
+  400/50    10.0nm     493.4    490     514.8    514.2   498.4  weak at 414.1 (Cp dip depth 1), weak at 498.4 (Cp dip depth 0.27), weak at 642.4 (Cp dip depth 1)
+  400/50     5.0nm     497.7    490     519.0    518.4   503.3  weak at 412.7 (Cp dip depth 1), weak at 503.3 (Cp dip depth 0.26)

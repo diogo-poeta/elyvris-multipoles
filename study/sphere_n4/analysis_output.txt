@@ -1,0 +1,26 @@
+n = 4.0 sphere, r = 100 nm, kr 0.967-2.094, 101 frequencies (kr step 0.0113).
+MEEP (this study) vs exact Mie (our elyvris_multipoles.mie) vs Gurvitz et al. 2019. Values are kr.
+
+anapole (dip):
+         paper     Mie   Mie on    MEEP    MEEP    MEEP
+                 exact MEEP grid  10.0nm   6.7nm   5.0nm  -> 0 nm  order p
+  ED     1.165  1.1654   1.1659  1.1540  1.1595  1.1615   1.1642     1.92
+  MD     1.461  1.4609   1.4598  1.4398  1.4488  1.4523   1.4578     1.72
+  EQ     1.476  1.4751   1.4760  1.4562  1.4664  1.4701   1.4752     1.91
+  MQ     1.764  1.7640   1.7633  1.7300  1.7462  1.7527   1.7639     1.60
+
+peak:
+         paper     Mie   Mie on    MEEP    MEEP    MEEP
+                 exact MEEP grid  10.0nm   6.7nm   5.0nm  -> 0 nm  order p
+  ED     1.853  1.8535   1.8531  1.8226  1.8355  1.8428   1.8782     0.65
+  MD     1.568  1.5682   1.5688  1.5473  1.5574  1.5616   1.5690     1.56
+  EQ     2.162   (outside our band)
+  MQ     1.898  1.8987   1.8995  1.8623  1.8800  1.8863   1.8946     1.96
+
+Size of the differences over the whole band, MEEP vs Mie (percent):
+  'median' = median of |MEEP/Mie - 1| (robust to the near-zero points at the anapoles);
+  'max/peak' = largest |MEEP - Mie| divided by the largest Mie value in the band.
+     cell  minutes   ED med max/peak   MD med max/peak   EQ med max/peak   MQ med max/peak  flux med  sum med
+   10.0nm       19    10.12    11.69     4.67    42.10    12.63    50.42    21.54    74.14      8.67     8.76
+    6.7nm       83     4.85     6.02     2.23    23.84     5.74    32.00    12.61    54.27      4.95     4.73
+    5.0nm      371     2.98     9.46     1.32    15.80     3.07    21.76     8.54    61.11      2.95     3.05

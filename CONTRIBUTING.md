@@ -14,7 +14,7 @@ Help is welcome. Replies can take a few days.
 ```bash
 git clone https://github.com/diogo-poeta/elyvris-multipoles.git
 cd elyvris-multipoles
-pip install -e .
+pip install -e . matplotlib
 python examples/first_anapole.py
 ```
 

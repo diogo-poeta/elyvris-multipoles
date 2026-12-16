@@ -1,0 +1,18 @@
+Package vs exact Mie theory, largest relative difference of any multipole:
+  air    2.7e-14
+  water  1.9e-14
+  glass  7.0e-15
+Rotation of MENP's demo fields by 90 degrees, largest change of the total:
+  sphere MENP 15.7 % at 562 nm, package 8.9e-16;  unrotated, package vs MENP 1.3e-12
+  disk   MENP 115.6 % at 635 nm, package 7.8e-16;  unrotated, package vs MENP 2.2e-16
+Cylinder, sum of multipoles vs MEEP's flux, largest difference:
+  orders up to 2: 26.27 %
+  orders up to 3: 0.51 %
+  orders up to 4: 0.13 %
+Sphere n = 4, anapole position kr: paper, exact Mie, MEEP at [10.0, 6.66667, 5.0] nm cells
+  ED 1.165 1.1654 [1.15401, 1.15954, 1.16153]  finest -0.33 %
+  MD 1.461 1.4609 [1.43977, 1.44884, 1.45234]  finest -0.58 %
+  EQ 1.476 1.4751 [1.45621, 1.46643, 1.47012]  finest -0.34 %
+  MQ 1.764 1.7640 [1.73004, 1.74617, 1.7527]  finest -0.64 %
+TiO2 rectangles, ours minus paper: mean +3.5 nm, from +1.4 to +6.6 nm
+Silicon disk: field map at 634.6 nm

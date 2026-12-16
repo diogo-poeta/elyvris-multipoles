@@ -27,7 +27,7 @@ license-files = ["LICENSE", "third_party/MENP_LICENSE.txt"]
 dependencies = ["numpy", "scipy"]
 
 [project.optional-dependencies]
-gpu = ["cupy-cuda12x"]                 # CUDA GPU; without it elyvris_multipoles runs on the CPU with NumPy
+gpu = ["cupy-cuda12x[ctk]"]           # CUDA GPU; [ctk] adds the NVIDIA files CuPy needs. Without it: CPU with NumPy
 h5 = ["h5py"]                          # MEEP .h5 files and Lumerical MATLAB v7.3 files
 
 [tool.setuptools]

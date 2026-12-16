@@ -6,6 +6,8 @@
 
 **Find out why a nanoparticle scatters light, or why it does not.** Give this Python package the electric field inside a particle, from MEEP, Lumerical or Mie theory. It splits the scattered light into multipoles and tells you whether there is an anapole.
 
+**New here?** [Getting started](GETTING-STARTED.md) explains everything step by step, also if you have never used Python or GitHub.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/results/anapole-dark.svg">
   <img src="docs/results/anapole-light.svg" alt="Left: electric field loops inside a silicon disk at 635 nm. Right: the electric dipole and the toroidal dipole each scatter light, but together they nearly cancel at 635 nm." width="100%">
@@ -47,13 +49,19 @@ Every check compares the package with an answer obtained in another way. All of 
 
 ## Install
 
-Python 3.10 or newer:
+With Python 3.10 or newer (on Windows, write `py -m pip` instead of `pip`):
 
 ```bash
-pip install "elyvris-multipoles[gpu] @ git+https://github.com/diogo-poeta/elyvris-multipoles"
+pip install https://github.com/diogo-poeta/elyvris-multipoles/archive/refs/heads/main.zip
 ```
 
-Leave out `[gpu]` without an NVIDIA GPU with CUDA 12. Add `h5` (`[gpu,h5]`) to read MEEP `.h5` and Lumerical MATLAB v7.3 files.
+With an NVIDIA graphics card, add CuPy and the NVIDIA files it needs (close to 2 GB). It is [8 to 18 times faster](GETTING-STARTED.md#5-make-it-faster-with-a-graphics-card-optional), with the same results:
+
+```bash
+pip install "cupy-cuda12x[ctk]"
+```
+
+To read MEEP `.h5` and Lumerical MATLAB v7.3 files, add `pip install h5py`. Trouble installing? See [If something goes wrong](GETTING-STARTED.md#6-if-something-goes-wrong).
 
 ## Try it
 

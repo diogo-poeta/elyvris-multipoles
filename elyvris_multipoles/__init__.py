@@ -17,5 +17,7 @@ from elyvris_multipoles.core import (C0, EPS0, far_field, multipoles, multipoles
 from elyvris_multipoles.indicator import Anapole, anapole_report, find_anapoles
 from elyvris_multipoles.readers import read_lumerical_mat, read_meep_h5, read_meep_npz
 
+__version__ = "0.1.0"          # keep equal to pyproject.toml and CITATION.cff
+
 __all__ = ["Anapole", "C0", "EPS0", "anapole_report", "far_field", "find_anapoles", "mie", "multipoles", "multipoles_points", "read_lumerical_mat", "read_meep_h5", "read_meep_npz",
            "spherical_multipoles", "spherical_multipoles_points"]

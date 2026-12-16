@@ -59,6 +59,7 @@ A worked example with a MEEP simulation of a cylinder, the readers and a figure 
 - **Physics checks:** a rotated particle gives the same cross-sections, and an empty box gives zero.
 - **Published results:** anapoles and directional scattering from Miroshnichenko et al. 2015, Fu et al. 2013 and Canós Valero et al. 2021, the last one with a MEEP simulation.
 - **The anapole indicator:** calibrated on 627 Mie spheres (`study/calibration/report.md`).
+- **Replication studies with MEEP:** four published cases, each with its setup, results and open questions: a TiO2 rectangle ([`study/uva_rectangle`](study/uva_rectangle/README.md)), MENP's silicon disk ([`study/menp_disk`](study/menp_disk/README.md)), GaN disks ([`study/gan_disk`](study/gan_disk/README.md)) and a sphere with n = 4 ([`study/sphere_n4`](study/sphere_n4/README.md)).
 
 These are checks against theory and other simulations, not against measurements. Details: [`tests/README.md`](tests/README.md) and [`PLAN.md`](PLAN.md).
 
@@ -69,5 +70,7 @@ If you use this package in published work, please cite it ([`CITATION.cff`](CITA
 ## Licence
 
 MIT ([`LICENSE`](LICENSE)). The parts translated from MENP keep MENP's own MIT notice ([`third_party/MENP_LICENSE.txt`](third_party/MENP_LICENSE.txt)).
+
+Part of [Elyvris](https://diogo-poeta.github.io/elyvris/), a project on computational optics and photonics.
 
 This project is made with the assistance of artificial intelligence.

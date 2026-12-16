@@ -9,7 +9,7 @@
 # Licence (D1, decided 4 Dec 2026): MIT. LICENSE is Diogo's notice; MENP's own MIT notice
 # (third_party/MENP_LICENSE.txt) goes with every copy too, for the parts translated from MENP.
 # Name (D6, decided 5 Dec 2026): elyvris-multipoles, imported as elyvris_multipoles (was menp2).
-# Not published yet (PLAN.md §9).
+# On GitHub; not on PyPI yet (PLAN.md §9).
 
 [build-system]
 requires = ["setuptools>=77"]
@@ -17,7 +17,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "elyvris-multipoles"            # D6; the import name is elyvris_multipoles
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Multipole analysis of light scattering by a single particle, from solver field exports (based on MENP)"
 readme = "elyvris_multipoles/README.md"
 requires-python = ">=3.10"

@@ -6,7 +6,7 @@ authors:
   - family-names: Poeta
     given-names: Diogo
     orcid: "https://orcid.org/0009-0002-1451-5147"
-version: 0.1.0.dev0
+version: 0.1.0
 license: MIT
 repository-code: "https://github.com/diogo-poeta/elyvris-multipoles"
 keywords:

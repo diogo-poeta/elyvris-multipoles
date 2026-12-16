@@ -109,28 +109,79 @@ def speed(theme):
     save(fig, "speed", theme)
 
 
+RADIUS, INDEX = 102e-9, 4.0                         # the sphere of examples/first_anapole.py, in air
+
+
 def first(theme):
-    """The curves of examples/first_anapole.py, in the colours of the other figures."""
-    wl, radius, index = np.linspace(450e-9, 650e-9, 101), 102e-9, 4.0
-    pts, w = em.mie.sphere_quadrature(radius, n_r=20, n_theta=20, n_phi=16)
-    E = em.mie.fields(pts, wl, radius, index, 1.0, "inside")
-    n = np.full((1, 1), complex(index))
-    r = em.multipoles_points(pts, w, em.C0 / wl, E, (n, n, n), method="exact")
-    fig, ax = plt.subplots(figsize=(9.6, 4.6))
+    """The two panels of examples/first_anapole.py, in the colours of the other figures (finer wavelength steps)."""
+    wl = np.linspace(450e-9, 650e-9, 401)
+    pts, w = em.mie.sphere_quadrature(RADIUS, n_r=20, n_theta=20, n_phi=16)
+    E = em.mie.fields(pts, wl, RADIUS, INDEX, 1.0, "inside")
+    n = np.full((1, 1), complex(INDEX))
+    r, t = (em.multipoles_points(pts, w, em.C0 / wl, E, (n, n, n), method=m) for m in ("exact", "toroidal"))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11, 4.9))
     for i, (k, lab) in enumerate((("Cp", "Electric dipole"), ("Cm", "Magnetic dipole"), ("CQe", "Electric quadrupole"), ("CQm", "Magnetic quadrupole"))):
-        ax.plot(wl * 1e9, r[k] * 1e12, color=T["s"][i], lw=3 if k == "Cp" else 2, label=lab)
-    top = max(r[k].max() for k in ("Cp", "Cm", "CQe", "CQm")) * 1e12
-    ax.annotate("the anapole:\nthe electric dipole goes dark", (550, 0.0), xytext=(485, top * 0.45), fontsize=12.5, color=T["ink"], ha="left",
-                arrowprops=dict(arrowstyle="-|>", color=T["ink2"], lw=1.6, shrinkB=4))
-    ax.set(xlabel="Wavelength (nm)", ylabel="Scattered light (µm²)", xlim=(450, 650), ylim=(0, None))
-    base.legend(fig, ax, top=1.0)
-    fig.subplots_adjust(left=0.085, right=0.97, top=0.88, bottom=0.14)
+        a.plot(wl * 1e9, r[k] * 1e12, color=T["s"][i], lw=3 if k == "Cp" else 2, label=lab)
+    for y, col, lw, lab in ((t["Cp"], T["s"][1], 2, "p alone"), (t["CT"], T["s"][2], 2, "T alone"), (r["Cp"], T["s"][0], 3, "Both together")):
+        b.semilogy(wl * 1e9, y * 1e12, color=col, lw=lw, label=lab)
+    a.set(ylim=(0, 0.3))
+    b.set(ylim=(1e-5, 1), yticks=[1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1], yticklabels=["0.00001", "0.0001", "0.001", "0.01", "0.1", "1"])
+    b.minorticks_off()
+    for ax, title in ((a, "All the parts"), (b, "The proof: p and T cancel")):
+        ax.axvline(550, color=T["ink2"], lw=1.2, ls=(0, (3, 3)), zorder=1)
+        ax.set(xlabel="Wavelength (nm)", ylabel="Scattered light (µm²)", xlim=(450, 650))
+        ax.set_title(title)
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2 if ax is a else 3, handlelength=1.6, columnspacing=1.4)
+    fig.subplots_adjust(left=0.065, right=0.975, top=0.92, bottom=0.25, wspace=0.24)
     save(fig, "first-anapole", theme)
+
+
+def dipole_part(points, wl):
+    """The electric-dipole part (Mie order a_1, d_1) of the light inside, and of the scattered light outside. E0 = 1."""
+    r = np.linalg.norm(points, axis=1)
+    k = np.array([2 * np.pi / wl])
+    m = np.full(1, complex(INDEX))
+    a, _, _, d = em.mie.coefficients(12, m, k * RADIUS)
+    E = np.empty((3, len(points)), complex)
+    for region, coef, sel in (("inside", d, r < RADIUS), ("outside", -a, r >= RADIUS)):
+        beta = np.zeros_like(a)
+        beta[0] = coef[0]
+        part = np.array(em.mie._fields_chunk(np, points[sel], r[sel], k, m, 12, region, np.zeros_like(a), beta))[:, :, 0]
+        if region == "outside":                     # the package adds the incoming wave here: take it out again
+            part[0] -= np.exp(1j * k[0] * points[sel][:, 2])
+        E[:, sel] = part
+    return E
+
+
+def light_inside(theme):
+    s = np.linspace(-150e-9, 150e-9, 300)           # even number of points, so none is at the centre
+    X, Z = np.meshgrid(s, s)
+    E = dipole_part(np.stack([X.ravel(), np.zeros(X.size), Z.ravel()], axis=1), 550e-9)
+    size = np.sqrt((abs(E) ** 2).sum(0)).reshape(X.shape)
+    inside = np.hypot(X, Z) < RADIUS
+    print(f"electric-dipole part at 550 nm: inside up to {size[inside].max():.2f} E0, scattered outside at most {size[~inside].max():.4f} E0")
+    fig, ax = plt.subplots(figsize=(6.9, 5.6))
+    im = ax.imshow(size, extent=[-150, 150, -150, 150], origin="lower", interpolation="bilinear", vmin=0, cmap=base.LinearSegmentedColormap.from_list("ramp", T["ramp"]))
+    turn = np.exp(-1j * np.angle(E[0][np.argmin(X.ravel() ** 2 + Z.ravel() ** 2)]))      # the instant when the field at the centre is strongest
+    u, v = ((np.where(inside, (E[i] * turn).real.reshape(X.shape), np.nan)) for i in (0, 2))
+    nm = np.linspace(-150, 150, 300)
+    ax.streamplot(nm, nm, u, v, color=T["ink"], linewidth=0.9, density=1.5, arrowsize=0.9)
+    ax.add_patch(Circle((0, 0), RADIUS * 1e9, fill=False, ec=T["ink"], lw=1.8))
+    ax.text(0, 128, "outside: this part scatters nothing", ha="center", va="center")
+    ax.grid(False)
+    ax.set(xlabel="x, direction of the incoming field (nm)", ylabel="z, direction of the light (nm)", xlim=(-150, 150), ylim=(-150, 150),
+           xticks=[-100, 0, 100], yticks=[-100, 0, 100])
+    ax.set_title("Electric-dipole part of the light, 550 nm")
+    c = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
+    c.outline.set_visible(False)
+    c.set_label("Field strength (1 = incoming light)")
+    fig.subplots_adjust(left=0.12, right=0.88, top=0.92, bottom=0.12)
+    save(fig, "light-inside", theme)
 
 
 if __name__ == "__main__":
     for theme in base.THEMES:
         base.style(theme)
-        for figure in (before_now, page_map, speed, first):
+        for figure in (before_now, page_map, speed, first, light_inside):
             figure(theme)
     print("saved the pictures in docs/guide")

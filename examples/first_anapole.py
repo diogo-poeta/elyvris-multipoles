@@ -19,12 +19,18 @@ split = em.multipoles_points(points, weights, frequency, E, (n, n, n), method="t
 for anapole in em.find_anapoles(parts, split, frequency):
     print(anapole.summary())
 
-# 4. Draw the result
+# 4. Draw the result: on the left all the parts, on the right the proof
+fig, (left, right) = plt.subplots(1, 2, figsize=(12, 5))
 names = {"Cp": "Electric dipole", "Cm": "Magnetic dipole", "CQe": "Electric quadrupole", "CQm": "Magnetic quadrupole"}
 for key, name in names.items():
-    plt.plot(wavelength * 1e9, parts[key] * 1e12, label=name)
-plt.xlabel("Wavelength (nm)")
-plt.ylabel("Scattered light (µm²)")
-plt.legend(loc="upper center", bbox_to_anchor=(0.5, 1.16), ncol=2)
+    left.plot(wavelength * 1e9, parts[key] * 1e12, label=name)
+right.semilogy(wavelength * 1e9, split["Cp"] * 1e12, label="p alone")
+right.semilogy(wavelength * 1e9, split["CT"] * 1e12, label="T alone")
+right.semilogy(wavelength * 1e9, parts["Cp"] * 1e12, label="Both together")
+right.set_ylim(1e-5, 1)
+for ax in (left, right):
+    ax.set_xlabel("Wavelength (nm)")
+    ax.set_ylabel("Scattered light (µm²)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.18), ncol=2)
 plt.savefig("first_anapole.png", dpi=150, bbox_inches="tight")
 print("Picture saved: first_anapole.png")

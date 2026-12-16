@@ -131,13 +131,19 @@ split = em.multipoles_points(points, weights, frequency, E, (n, n, n), method="t
 for anapole in em.find_anapoles(parts, split, frequency):
     print(anapole.summary())
 
-# 4. Draw the result
+# 4. Draw the result: on the left all the parts, on the right the proof
+fig, (left, right) = plt.subplots(1, 2, figsize=(12, 5))
 names = {"Cp": "Electric dipole", "Cm": "Magnetic dipole", "CQe": "Electric quadrupole", "CQm": "Magnetic quadrupole"}
 for key, name in names.items():
-    plt.plot(wavelength * 1e9, parts[key] * 1e12, label=name)
-plt.xlabel("Wavelength (nm)")
-plt.ylabel("Scattered light (µm²)")
-plt.legend(loc="upper center", bbox_to_anchor=(0.5, 1.16), ncol=2)
+    left.plot(wavelength * 1e9, parts[key] * 1e12, label=name)
+right.semilogy(wavelength * 1e9, split["Cp"] * 1e12, label="p alone")
+right.semilogy(wavelength * 1e9, split["CT"] * 1e12, label="T alone")
+right.semilogy(wavelength * 1e9, parts["Cp"] * 1e12, label="Both together")
+right.set_ylim(1e-5, 1)
+for ax in (left, right):
+    ax.set_xlabel("Wavelength (nm)")
+    ax.set_ylabel("Scattered light (µm²)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.18), ncol=2)
 plt.savefig("first_anapole.png", dpi=150, bbox_inches="tight")
 print("Picture saved: first_anapole.png")
 ```
@@ -156,16 +162,33 @@ STRONG: ED-channel suppression with p-T cancellation at 550.0 nm (band 548.0-550
 Picture saved: first_anapole.png
 ```
 
-In plain words: at 550 nm, which is green light, the sphere has a clear anapole. The four `[yes]` lines are the checks behind that answer.
+In plain words: at 550 nm, which is green light, the sphere has a clear anapole.
+
+**How do we know it is really an anapole?** It is not enough that the electric dipole goes dark. That could also happen because the light hardly moves anything inside the particle. In an anapole, two things inside the sphere both shine, and cancel each other: the electric dipole **p** (charges moving back and forth) and the toroidal dipole **T** (currents flowing in loops, like around a doughnut). So there are three things to check:
+
+| Check | What we find | In the text above |
+|---|---|---|
+| The electric dipole goes dark | Yes, at 550 nm | line A |
+| p and T are equally strong and opposite, so they cancel | Yes. At 548 nm each one alone would scatter 0.014 µm², and their phases are opposite | lines B1 and B2 |
+| There is still light inside | Yes, up to 2.4 times the incoming light | second picture below |
+
+Line D says that splitting the light into p and T works well for a sphere of this size. It is an approximation, which is why p and T cancel at 548 nm and the exact calculation says 550 nm.
 
 The program also saves a picture, `first_anapole.png`, in the same folder. It has the same curves as this one:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/guide/first-anapole-dark.svg">
-  <img src="docs/guide/first-anapole-light.svg" alt="Scattered light of a sphere against wavelength, split into four multipoles. The electric dipole falls to zero at 550 nm, the anapole." width="100%">
+  <img src="docs/guide/first-anapole-light.svg" alt="Left: light scattered by a sphere, split into four multipoles; the electric dipole falls to zero at 550 nm. Right: p alone and T alone both scatter light at 550 nm, but both together fall to almost zero." width="100%">
 </picture>
 
-*Each line is one part of the light that the sphere scatters. The thick blue line, the electric dipole, falls to zero at 550 nm. That is the anapole. The other parts are not zero there, so the sphere still scatters a little.*
+*Left: each line is one part of the light that the sphere scatters. The thick line, the electric dipole, falls to zero at 550 nm. The other parts are not zero there, so the sphere still scatters a little. Right: the proof. Each step on this scale is 10 times more light. At 550 nm, p alone and T alone would both scatter light, but both together scatter almost nothing. Near 570 nm p alone is zero too, but that is not an anapole: T is still there, and the sphere scatters.*
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/guide/light-inside-dark.svg">
+  <img src="docs/guide/light-inside-light.svg" alt="Electric-dipole part of the light at 550 nm: strong loops inside the sphere, and no scattered light outside." width="70%">
+</picture>
+
+*The electric-dipole part of the light at 550 nm, in a cut through the middle of the sphere. Inside, the field runs in two loops and is up to 2.4 times as strong as the incoming light. Outside, the light scattered by this part is zero. The incoming light is not drawn. This is a calculation with exact (Mie) theory, not a measurement.*
 
 **Now play with it.** Change `radius = 102e-9` to `110e-9` and run it again. The anapole moves to a longer wavelength: from 550 to 593 nm.
 

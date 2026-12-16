@@ -1,0 +1,31 @@
+name: Problem
+description: "Something is wrong: an install error, a crash, or a number you do not trust."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for reporting this. A few details help to find the cause quickly.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      placeholder: "Example: find_anapoles finds nothing for a silicon disk, but the electric dipole has a clear dip at 640 nm."
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The smallest code that shows it, and the full error message
+      render: python
+  - type: input
+    id: versions
+    attributes:
+      label: Python, NumPy and system
+      placeholder: "Example: Python 3.12, NumPy 2.1, Windows 11, CPU only (or CuPy 13 on an RTX 4070)"
+    validations:
+      required: true
+  - type: input
+    id: solver
+    attributes:
+      label: Solver and file type (if any)
+      placeholder: "Example: MEEP 1.29, .h5 export"

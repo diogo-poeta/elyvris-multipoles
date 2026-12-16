@@ -8,6 +8,8 @@
 
 **New here?** [Getting started](GETTING-STARTED.md) explains everything step by step, also if you have never used Python or GitHub.
 
+**Tried it?** Tell us how it went with the [feedback form](https://github.com/diogo-poeta/elyvris-multipoles/issues/new?template=feedback.yml): what worked, what didn't, what you would need. If the package is useful to you, a ⭐ star on this repository helps other people in nanophotonics find it.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/results/anapole-dark.svg">
   <img src="docs/results/anapole-light.svg" alt="Left: electric field loops inside a silicon disk at 635 nm. Right: the electric dipole and the toroidal dipole each scatter light, but together they nearly cancel at 635 nm." width="100%">
@@ -102,6 +104,12 @@ STRONG: ED-channel suppression with p-T cancellation at 550.0 nm (band 550.0-550
 - [Tests](tests/README.md): what each automatic test measures and its limit.
 - [Review of MENP](MENP-REVIEW.md): the code errors found and how large their effect is.
 - [Plan](PLAN.md): the design decisions and the formulas, with sources.
+
+## Feedback and contributing
+
+Feedback from people who ran it, on their own particles, is the most useful help right now: [feedback form](https://github.com/diogo-poeta/elyvris-multipoles/issues/new?template=feedback.yml). Problems and ideas: [issues](https://github.com/diogo-poeta/elyvris-multipoles/issues/new/choose). Code: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+For companies: multipole and anapole analysis of your own structures, UV nanostructures and coatings, as a project: see [Work with me](https://diogo-poeta.github.io/elyvris/services.html).
 
 ## Citation
 

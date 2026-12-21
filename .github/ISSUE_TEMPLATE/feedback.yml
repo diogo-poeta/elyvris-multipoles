@@ -1,0 +1,53 @@
+name: Feedback
+description: "You tried the package: tell us what worked, what didn't, and what you would need."
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for trying elyvris-multipoles. Short answers are fine; skip any question you like. This form is public, so please leave out anything confidential.
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where did your fields come from?
+      multiple: true
+      options:
+        - Mie theory (the examples)
+        - MEEP
+        - Lumerical
+        - Another solver (say which below)
+        - I have not run it yet
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who are you, roughly?
+      options:
+        - Student
+        - Academic researcher
+        - Engineer or researcher at a company
+        - Other
+  - type: textarea
+    id: task
+    attributes:
+      label: What were you trying to find out?
+      placeholder: "Example: whether a TiO₂ disk on glass has an anapole near 400 nm, from a Lumerical export."
+    validations:
+      required: true
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked well?
+  - type: textarea
+    id: missing
+    attributes:
+      label: What was missing, confusing or wrong?
+      description: Installation, the guide, file formats, speed, the anapole verdict, anything.
+  - type: dropdown
+    id: again
+    attributes:
+      label: Would you use it again for real work?
+      options:
+        - "Yes"
+        - Maybe, if something changed (say what above)
+        - "No"

@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Beginner's guide
+    url: https://github.com/diogo-poeta/elyvris-multipoles/blob/main/GETTING-STARTED.md
+    about: Installing, a first result, and "If something goes wrong", step by step.
+  - name: Elyvris tools in the browser
+    url: https://diogo-poeta.github.io/elyvris/
+    about: Studio, the coating designer and the Atlas of Mie resonances, nothing to install.
+  - name: Work with me (companies)
+    url: https://diogo-poeta.github.io/elyvris/services.html
+    about: Multipole and anapole analysis, UV nanostructures and coatings, designed and checked for your project.

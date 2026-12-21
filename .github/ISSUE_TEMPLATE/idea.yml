@@ -1,0 +1,27 @@
+name: Idea
+description: A solver, file format, multipole quantity or example you would use.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do?
+      description: Describe the task in your own work, not only the feature.
+      placeholder: "Example: I simulate particles on a substrate in COMSOL and would like to read its field export."
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+  - type: textarea
+    id: sources
+    attributes:
+      label: References (optional)
+      description: For physics, the paper the formula or result comes from.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to work on it?
+      options:
+        - label: Yes, I would like to try making this change myself.

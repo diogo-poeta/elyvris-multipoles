@@ -1,0 +1,109 @@
+name: Release to PyPI
+
+# Every pull request: run the tests, build the package and try the built wheel.
+# A published GitHub release (tag v<version>, e.g. v0.1.0): the same, then upload to PyPI.
+# The upload uses PyPI Trusted Publishing: PyPI trusts this workflow in this repository, so no
+# token or password is stored anywhere. The "pypi" environment must exist in the repository
+# settings, and the pending publisher on pypi.org must name this file and that environment.
+on:
+  pull_request:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the package with h5py and mpmath (optional test dependencies)
+        run: python -m pip install . h5py mpmath
+      - name: Tests (those that need MENP's demo data or a GPU are skipped with a message)
+        run: python -m unittest discover -s tests -t . -v
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the source archive and the wheel
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check --strict dist/*
+      - name: The release tag matches the version in pyproject.toml
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          if [ "${TAG#v}" != "$version" ]; then
+            echo "The release tag is $TAG but pyproject.toml says $version. Make them match, then release again."
+            exit 1
+          fi
+      - name: The wheel installs and finds the anapole, outside the source folder
+        run: |
+          python -m venv "$RUNNER_TEMP/try"
+          "$RUNNER_TEMP/try/bin/pip" install dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/try/bin/python" - <<'EOF'
+          import numpy as np
+          import elyvris_multipoles as em
+          assert "site-packages" in em.__file__, em.__file__
+          # Sphere with n = 4, diameter 204 nm, in air: anapole at 550 nm (Miroshnichenko et al. 2015).
+          wavelength, radius, n_p = np.linspace(450e-9, 650e-9, 41), 102e-9, 4.0
+          pts, w = em.mie.sphere_quadrature(radius, n_r=20, n_theta=20, n_phi=16)
+          E = em.mie.fields(pts, wavelength, radius, n_p, 1.0, "inside")
+          n = np.full((1, 1), complex(n_p))
+          f = em.C0 / wavelength
+          exact = em.multipoles_points(pts, w, f, E, (n, n, n), method="exact")
+          toroidal = em.multipoles_points(pts, w, f, E, (n, n, n), method="toroidal")
+          found = em.find_anapoles(exact, toroidal, f)
+          assert found, "no anapole found"
+          print(found[0].summary())
+          EOF
+      - name: Keep the built files for the upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: [test, build]
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/p/elyvris-multipoles
+    permissions:
+      id-token: write   # lets PyPI verify that this workflow is the one it trusts
+    steps:
+      - name: Get the built files
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Upload to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1

@@ -164,7 +164,6 @@ The package is MIT, like MENP. The parts translated from MENP keep MENP's MIT no
 ## 9. Not done yet
 
 - A COMSOL file reader. Deferred on 9 Dec 2026: COMSOL's documentation does not define how its text export writes complex values or frequency sweeps ([data formats](https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_api_fileformats.54.03.html), [Data export node](https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_results.37.224.html)), so a reader cannot be tested without a real export file. It will be written when a sample file is available.
-- Publishing on PyPI.
 - A toroidal split for orders l ≥ 3 (Gurvitz et al. 2019 would be the route).
 - Metasurfaces (§3).
 

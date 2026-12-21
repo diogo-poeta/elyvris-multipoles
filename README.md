@@ -54,7 +54,7 @@ Every check compares the package with an answer obtained in another way. All of 
 With Python 3.10 or newer (on Windows, write `py -m pip` instead of `pip`):
 
 ```bash
-pip install https://github.com/diogo-poeta/elyvris-multipoles/archive/refs/heads/main.zip
+pip install elyvris-multipoles
 ```
 
 With an NVIDIA graphics card, add CuPy and the NVIDIA files it needs (close to 2 GB). It is [8 to 18 times faster](GETTING-STARTED.md#5-make-it-faster-with-a-graphics-card-optional), with the same results:

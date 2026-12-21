@@ -66,7 +66,7 @@ You will type a few commands in a window called the **terminal**. Copy each line
 4. **Install the package.** This also installs the free tools it needs:
 
    ```
-   py -m pip install matplotlib https://github.com/diogo-poeta/elyvris-multipoles/archive/refs/heads/main.zip
+   py -m pip install matplotlib elyvris-multipoles
    ```
 
    Wait until the text stops moving. A line that starts with `Successfully installed` means it worked.
@@ -80,7 +80,7 @@ You will type a few commands in a window called the **terminal**. Copy each line
    ```
    python3 -m venv elyvris
    source elyvris/bin/activate
-   python -m pip install matplotlib https://github.com/diogo-poeta/elyvris-multipoles/archive/refs/heads/main.zip
+   python -m pip install matplotlib elyvris-multipoles
    ```
 
    Each time you open a new terminal, type the second line again first. In the rest of this guide, write `python` where you see `py`.

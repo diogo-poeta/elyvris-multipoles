@@ -9,7 +9,8 @@
 # Licence (D1, decided 4 Dec 2026): MIT. LICENSE is Diogo's notice; MENP's own MIT notice
 # (third_party/MENP_LICENSE.txt) goes with every copy too, for the parts translated from MENP.
 # Name (D6, decided 5 Dec 2026): elyvris-multipoles, imported as elyvris_multipoles (was menp2).
-# On GitHub; not on PyPI yet (PLAN.md §9).
+# On PyPI from 0.1.0: .github/workflows/publish.yml builds, tests and uploads each GitHub release
+# (PyPI Trusted Publishing, no token stored anywhere).
 
 [build-system]
 requires = ["setuptools>=77"]
@@ -25,6 +26,26 @@ authors = [{ name = "Diogo Poeta", email = "diogo.poeta@proton.me" }]
 license = "MIT"                        # SPDX form (PEP 639; needs setuptools >= 77)
 license-files = ["LICENSE", "third_party/MENP_LICENSE.txt"]
 dependencies = ["numpy", "scipy"]
+keywords = ["multipole expansion", "anapole", "toroidal dipole", "Mie theory", "nanophotonics",
+            "light scattering", "MEEP", "Lumerical", "FDTD", "GPU"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Education",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Environment :: GPU :: NVIDIA CUDA :: 12",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.urls]
+Homepage = "https://diogo-poeta.github.io/elyvris/atlas.html#multipoles"
+Source = "https://github.com/diogo-poeta/elyvris-multipoles"
+Documentation = "https://github.com/diogo-poeta/elyvris-multipoles/blob/main/GETTING-STARTED.md"
+Validation = "https://github.com/diogo-poeta/elyvris-multipoles/blob/main/docs/results/README.md"
+Issues = "https://github.com/diogo-poeta/elyvris-multipoles/issues"
+Feedback = "https://github.com/diogo-poeta/elyvris-multipoles/issues/new?template=feedback.yml"
 
 [project.optional-dependencies]
 gpu = ["cupy-cuda12x[ctk]"]           # CUDA GPU; [ctk] adds the NVIDIA files CuPy needs. Without it: CPU with NumPy

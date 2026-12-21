@@ -9,12 +9,13 @@ The guide is one worked example in four parts: the hybrid anapole cylinder of Ca
 
 ## Before you start
 
-- **Install** (Python 3.10 or newer). From GitHub, with the GPU extra for an NVIDIA GPU with CUDA 12:
+- **Install** (Python 3.10 or newer), with the GPU extra for an NVIDIA GPU with CUDA 12:
 
   ```bash
-  pip install "elyvris-multipoles[gpu] @ git+https://github.com/diogo-poeta/elyvris-multipoles"
+  pip install "elyvris-multipoles[gpu]"
   ```
 
+  - The newest code, before a release: `pip install "elyvris-multipoles[gpu] @ git+https://github.com/diogo-poeta/elyvris-multipoles"`.
   - Without a GPU, leave out `[gpu]`: the same code runs on the CPU with NumPy.
   - Add `h5` (`[gpu,h5]`) to read MEEP `.h5` files and Lumerical MATLAB v7.3 files.
   - To change the code, clone the repository and install it in editable mode: `pip install -e ".[gpu,h5]"` in its folder.
@@ -241,8 +242,7 @@ print("saved cylinder_anapole.png")
 
 - **Behind the numbers:** what each check covers is in `tests/README.md`; the design, the validation and the decisions are in `PLAN.md`; MENP's errors are in `MENP-REVIEW.md`.
 - **Not done yet:**
-  - a COMSOL file reader (deferred until a real export file is available to test it; until then, load COMSOL fields into NumPy arrays yourself and pass them to `em.multipoles` (a regular grid) or `em.multipoles_points` (mesh points with volume weights));
-  - publishing on PyPI.
+  - a COMSOL file reader (deferred until a real export file is available to test it; until then, load COMSOL fields into NumPy arrays yourself and pass them to `em.multipoles` (a regular grid) or `em.multipoles_points` (mesh points with volume weights)).
 
 ## Licence
 

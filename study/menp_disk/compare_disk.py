@@ -127,7 +127,7 @@ def plot(lum, runs):
     import matplotlib.pyplot as plt
     best = runs[max(runs)][0]
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(9, 8), sharex=True, gridspec_kw={"height_ratios": [2, 1]})
-    for k, lab, col in (("Csum", "sum of exact multipoles", "k"), ("Cp", "p + T (exact electric dipole)", "C0"),
+    for k, lab, col in (("Csum", "sum of exact multipoles", "k"), ("Cp", "Exact electric dipole", "C0"),
                         ("Cp_only", "p only", "C9"), ("CT", "T (toroidal)", "C1"), ("Cm", "m", "C2"),
                         ("CQe", "Qe", "C3"), ("CQm", "Qm", "C4")):
         a1.plot(best["lam"], best[k], "-", color=col, label=f"{lab}, MEEP")

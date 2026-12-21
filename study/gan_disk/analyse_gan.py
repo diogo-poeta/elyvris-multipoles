@@ -92,7 +92,7 @@ def plot(runs):
         h1, l1 = a1.get_legend_handles_labels()
         h2, l2 = a1b.get_legend_handles_labels()
         a1.legend(h1 + h2, l1 + l2, loc="upper left", bbox_to_anchor=(1.1, 1), fontsize=9)
-        names = {"Cp": "ED (p + T, exact)", "Cm": "MD", "CQe": "EQ", "CQm": "MQ"}
+        names = {"Cp": "ED (exact)", "Cm": "MD", "CQe": "EQ", "CQm": "MQ"}
         for i, (k, lab) in enumerate(names.items()):
             a2.semilogy(o["lam"], o["Q"][k], f"C{i}-", label=lab)
         a2.semilogy(o["lam"], o["Q_ponly"], "C0--", label="p only")

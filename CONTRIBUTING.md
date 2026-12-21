@@ -4,7 +4,7 @@ Help is welcome. Replies can take a few days.
 
 ## Ways to help
 
-- **Feedback:** tried the package, even only the first example? Tell us what worked and what didn't with the [Feedback form](https://github.com/diogo-poeta/elyvris-multipoles/issues/new?template=feedback.yml). This is the most useful help right now.
+- [Report a result](https://github.com/diogo-poeta/elyvris-multipoles/issues/new?template=feedback.yml) with the field source and the quantity you were trying to calculate.
 - **Problem:** an install error, a crash or a number you do not trust: [open an issue](https://github.com/diogo-poeta/elyvris-multipoles/issues/new/choose) with the "Problem" form.
 - **Idea:** a solver, file format or example you would use: the "Idea" form.
 - **Small task:** pick a [`good first issue`](https://github.com/diogo-poeta/elyvris-multipoles/labels/good%20first%20issue) and comment before you start.

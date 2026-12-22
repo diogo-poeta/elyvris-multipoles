@@ -12,12 +12,41 @@ This example finds an electric anapole in a sphere using Mie theory. You need Py
 
 ## 1. Why we made this
 
-Finding the anapole in our [2024 UV-A paper](https://doi.org/10.1364/OL.536925) took me almost a year of simulations. For each new shape I exported the fields from Lumerical and opened them in MATLAB to run [MENP](https://github.com/Hinamoooon/MENP), by Tatsuki Hinamoto and Minoru Fujii. I wanted to process a whole set of geometries in one run.
+Shine light on a very small particle, hundreds of times thinner than a hair, and it throws some of that light back out. At certain colours it almost stops doing so: the light goes in, swirls around inside, and very little comes out. This is called an **anapole**. It is useful when you want to keep light inside something tiny, for example in a sensor.
 
-We revisited the TiO₂ rectangle from the paper at nine widths. The Meep simulations took about nine hours. Once the files were ready, [one script](study/uva_rectangle/analyse_sweep.py) analysed all nine in six seconds on the GPU or 30 seconds on the CPU. The [width sweep](study/uva_rectangle/README.md) shows how the minimum moved.
+To find an anapole, you split the scattered light into simple parts, called **multipoles**, and look at each one.
 
-The Python package takes internal fields from a simulation and calculates how much light each multipole scatters. For a sphere, the built-in Mie calculation supplies the fields. For other shapes you choose the geometry and run a solver such as Meep or Lumerical first.
+A good free tool for this already exists: **MENP**, by Tatsuki Hinamoto and Minoru Fujii. This project is built on it.
 
+### My own story
+
+I am Diogo Poeta, a physicist. In 2024 my colleagues and I published [a paper on anapoles in the UV-A](https://doi.org/10.1364/OL.536925), the ultraviolet light just beyond violet. Finding that anapole took me almost a year of simulations.
+
+It was a new region: no anapoles had been reported at these wavelengths, and I had no idea which shape to simulate. So I tried one. I ran the simulation, exported the file, opened it in MATLAB, and looked at the result: no anapole. Then I changed the shape and did it all again. And again.
+
+Without MENP it would have taken even longer than a year, I am sure of that. But most of those steps were the same every time, and a computer can repeat them for us.
+
+### What made it slow
+
+The usual way of working has some obstacles:
+
+- **You need two paid programs.** MENP is free, but it runs inside MATLAB, which is not. Its export script is made for Lumerical, a simulation program that is not free either. Without the licences, this route is closed.
+- **There are many steps.** You simulate in one program, export a large file, and open it in another.
+- **The particle has to be in empty space or air.** In water or glass the result is wrong, and there is no warning.
+- **A small typo was hiding in the code.** It does not matter for light polarised in one direction, but it does for the other. If you turn the particle and the light by 90°, the answer changes, and it should not.
+
+So we wrote the same idea again in Python, which is free, and worked on each of these points.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/guide/before-now-dark.svg">
+  <img src="docs/guide/before-now-light.svg" alt="Before: Lumerical, paid, then MATLAB with MENP, then your result for a particle in empty space or air. Now: MEEP, Lumerical or a built-in sphere, then elyvris-multipoles in Python, then your result in air, water or glass." width="100%">
+</picture>
+
+**What changes in practice.** We went back to the particle from my paper, a tiny block of titanium dioxide, and simulated it again with nine different widths. One command then checked all nine for an anapole, in 6 seconds with a graphics card, or 30 seconds without one. No opening files one by one in another program, and nothing to repeat by hand.
+
+The simulations are still the slow part: those nine took about 9 hours of computer time. But the computer can run them one after the other while you sleep. The script is [`analyse_sweep.py`](study/uva_rectangle/analyse_sweep.py), and the results are in [this study](study/uva_rectangle/README.md).
+
+**What it does not do:** it does not tell you which shape to try first. You still choose the shapes, but trying many of them is easier. Also, it does not simulate the light for you, except for a sphere, which is built in. For other shapes you still need a simulation. [MEEP](https://meep.readthedocs.io/) does that for free.
 
 ## 2. Install it
 
@@ -131,7 +160,17 @@ STRONG: ED-channel suppression with p-T cancellation at 550.0 nm (band 548.0-550
 Picture saved: first_anapole.png
 ```
 
-The electric-dipole cross-section reaches its minimum at **550 nm** (A). The current distribution still produces a strong field inside the sphere. Other multipoles can still radiate.
+In plain words: at 550 nm, which is green light, the sphere has a clear anapole.
+
+**How do we know it is really an anapole?** It is not enough that the electric dipole goes dark. That could also happen because the light hardly moves anything inside the particle. In an anapole, two things inside the sphere both shine, and cancel each other: the electric dipole **p** (charges moving back and forth) and the toroidal dipole **T** (currents flowing in loops, like around a doughnut). So there are three things to check:
+
+| Check | What we find | In the text above |
+|---|---|---|
+| The electric dipole goes dark | Yes, at 550 nm | line A |
+| p and T are equally strong and opposite, so they cancel | Yes. At 548 nm each one alone would scatter 0.014 µm², and their phases are opposite | lines B1 and B2 |
+| There is still light inside | Yes, up to 2.4 times the incoming light | second picture below |
+
+The other multipoles are not zero at 550 nm, so the sphere still scatters a little light.
 
 The second calculation resolves the Cartesian electric term *p* and the toroidal term *T*. Their contributions to the radiated field are nearly equal and opposite near the dip. B1 tests the residual amplitude and B2 checks the phase. The approximation gives its closest cancellation at **548 nm**. Line D reports the difference between the approximate and exact descriptions.
 

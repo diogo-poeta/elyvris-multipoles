@@ -42,7 +42,7 @@ print(f"grid {fields['P'][0].shape[:3]} points, {len(wavelength_nm)} wavelengths
       f"{wavelength_nm.min():.0f}-{wavelength_nm.max():.0f} nm")
 ```
 
-**What it does:**
+**Field arrays and units**
 - `read_meep_npz` returns a dictionary with:
   - the grid `x, y, z` in metres;
   - the frequencies `f` in Hz;
@@ -91,7 +91,7 @@ for lo, hi in ((650, 740), (740, 820), (820, 900)):
           f"({abs(flux[i] - result['Csum'][i]) * 1e12:.5f} um^2) at {wavelength_nm[i]:.0f} nm")
 ```
 
-**What it does:**
+**Expansion methods**
 - `**fields` passes everything the reader returned as named arguments.
 - `method="exact"` uses the exact multipoles (Alaee et al. 2018).
 - `result` is a dictionary:
@@ -125,7 +125,7 @@ for target in (705, 785):
           f"magnetic dipole {result['Cm'][j] * 1e12:.5f} um^2")
 ```
 
-**What it does:**
+**Order indexing**
 - `spherical_multipoles` computes the exact spherical multipole coefficients a_E(l, m) and a_M(l, m) of every order up to `l_max`: l = 1 dipole, 2 quadrupole, 3 octupole, 4 hexadecapole. The method is Grahn, Shevchenko & Kaivola, *New J. Phys.* **14**, 093033 (2012).
 - `CE[:, l-1]` and `CM[:, l-1]` are the electric and magnetic cross-sections of order l (m²).
 - For l = 1, 2 they equal `Cp`, `Cm`, `CQe`, `CQm` from Part 2. For a sphere, every order equals Mie theory (`tests/test_spherical.py`).
@@ -154,7 +154,7 @@ for anapole in found:
     print(anapole.summary())
 ```
 
-**What it does:** it runs the exact and the toroidal expansions and checks four signs at every dip of Cp:
+The indicator compares the exact and toroidal expansions at each minimum of Cp using four checks.
 - **A:** a dip in the electric dipole channel Cp, at least 10× below the peaks on either side.
 - **B1:** the cancellation ratio |D| / max(|p|, |kT|) falls below 0.5, where D = p + i k n_m T. A value of 0 means perfect cancellation.
 - **B2:** the phase difference arg p − arg(−ikT) at the dip is within ±0.5 rad of 0. On spheres this sign tells true and false dips apart poorly; it is kept because it is MENP's convention.
@@ -215,7 +215,7 @@ fig.savefig("cylinder_anapole.png", dpi=200)
 print("saved cylinder_anapole.png")
 ```
 
-**What it does:**
+**Plot conventions**
 - It plots the four cross-sections, their sum and MEEP's total on a log scale. MEEP gives the frequencies from high to low, so `np.argsort` puts the wavelengths in order first.
 - The legend sits outside the data area.
 - The file `cylinder_anapole.png` is saved in the folder the script runs from.
@@ -228,7 +228,7 @@ print("saved cylinder_anapole.png")
 - The sum stays below MEEP's total near 705 nm and inside the dip, where octupoles carry the rest (Part 2b).
 - This is a simulation compared with a published simulation. It is not a measurement.
 
-## What else is there
+## Further reading
 
 | Function | Use |
 |---|---|

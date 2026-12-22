@@ -10,7 +10,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt                     # noqa: E402
 import numpy as np                                  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
-from matplotlib.patches import Circle               # noqa: E402
+from matplotlib.patches import Circle
+from matplotlib.transforms import Bbox               # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 R = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
@@ -36,6 +37,13 @@ def style(theme):
         "legend.frameon": False, "legend.fontsize": 12, "svg.hashsalt": "elyvris-multipoles"})
 
 
+def save_svg(fig, path, **options):
+    """Keep Matplotlib path data free of trailing spaces in Git diffs."""
+    fig.savefig(path, metadata={"Date": None}, **options)
+    lines = path.read_text(encoding="utf-8").splitlines()
+    path.write_text("".join(line.rstrip() + "\n" for line in lines), encoding="utf-8")
+
+
 def save(fig, name, theme):
     fig.savefig(HERE / f"{name}-{theme}.svg", metadata={"Date": None})
     plt.close(fig)
@@ -47,33 +55,55 @@ def legend(fig, ax, top=0.995, ncol=4, x=0.5, **kw):
     fig.legend(h, lab, loc="upper center", bbox_to_anchor=(x, top), ncol=ncol, handlelength=1.8, columnspacing=1.6, **kw)
 
 
+def dipole_style(theme):
+    # The same channels and dash patterns are used in the sphere guide and Atlas.
+    if theme == "dark":
+        return "#b09ade", "#ddd9d0", "#efb653", ["#11161d", "#332c4b", "#59507e", "#816796"]
+    return "#6a4d95", "#414853", "#995500", ["#ffffff", "#eae6f3", "#d0c4e3", "#ae99cc"]
+
+
 def anapole(theme):
     d = R["disk"]
     m = d["map"]
-    fig = plt.figure(figsize=(11, 4.9))
-    a = fig.add_axes([0.065, 0.15, 0.32, 0.66])
-    x, y = (np.linspace(m[k][0], m[k][-1], len(m[k])) for k in ("x_nm", "y_nm"))      # equal steps, as in MEEP
-    amp = np.array(m["absE"]).T
-    im = a.imshow(amp, extent=[x[0], x[-1], y[0], y[-1]], origin="lower", interpolation="bilinear", vmin=0,
-                  cmap=LinearSegmentedColormap.from_list("ramp", T["ramp"]))
-    a.streamplot(x, y, np.array(m["ReEx"]).T, np.array(m["ReEy"]).T, color=T["ink"], linewidth=0.7, density=0.8, arrowsize=0.8)
-    a.add_patch(Circle((0, 0), 155, fill=False, ec=T["ink"], lw=1.6))
+    electric, toroidal, exact, ramp = dipole_style(theme)
+    fig = plt.figure(figsize=(11.25, 4.7))
+    if theme == "dark":
+        fig.set_facecolor("#11161d")
+    a = fig.add_axes([0.065, 0.165, 0.286, 0.685], facecolor="none")
+    x, y = (np.linspace(m[k][0], m[k][-1], len(m[k])) for k in ("x_nm", "y_nm"))
+    im = a.imshow(np.array(m["absE"]).T, extent=[x[0], x[-1], y[0], y[-1]], origin="lower",
+                  interpolation="bilinear", vmin=0, cmap=LinearSegmentedColormap.from_list("field", ramp))
+    a.streamplot(x, y, np.array(m["ReEx"]).T, np.array(m["ReEy"]).T,
+                 color=T["ink"], linewidth=0.8, density=0.58, arrowsize=0.85)
+    a.add_patch(Circle((0, 0), 155, fill=False, ec=exact, lw=1.2))
     a.grid(False)
-    a.set(xlabel="x (nm)", ylabel="y (nm)", xlim=(x[0], x[-1]), ylim=(y[0], y[-1]), xticks=[-150, 0, 150], yticks=[-150, 0, 150])
-    a.set_title(f"Electric field inside the disk, {m['at_nm']:.0f} nm")
-    c = fig.colorbar(im, cax=fig.add_axes([0.392, 0.15, 0.013, 0.66]))
+    a.set(xlabel="x (nm)", ylabel="y (nm)", xticks=[-150, 0, 150], yticks=[-150, 0, 150])
+    a.set_title(f"(a)  Midplane field at {m['at_nm']:.1f} nm")
+    c = fig.colorbar(im, cax=fig.add_axes([0.36, 0.165, 0.012, 0.685]))
     c.outline.set_visible(False)
-    c.set_label("|E| / |E$_0$|")
-    b = fig.add_axes([0.53, 0.15, 0.445, 0.66])
+    c.set_label("|E| / |E₀|")
+    b = fig.add_axes([0.535, 0.165, 0.44, 0.685], facecolor="none")
     lam = np.array(d["wavelength_nm"])
-    for key, col, lab in (("Cp_only", T["s"][1], "Electric dipole p alone"), ("CT", T["s"][2], "Toroidal dipole T alone"),
-                          ("Cp_exact", T["s"][0], "Both together")):
-        b.semilogy(lam, d[key], color=col, lw=3 if key == "Cp_exact" else 2, label=lab)
-    b.set(xlabel="Wavelength (nm)", ylabel="Scattering cross-section (nm²)", xlim=(lam[0], lam[-1]))
-    b.set_title("Light scattered by the electric dipole channel")
-    h, lab = b.get_legend_handles_labels()
-    fig.legend(h, lab, loc="upper center", bbox_to_anchor=(0.735, 0.995), ncol=3, handlelength=1.2, columnspacing=1.0, fontsize=11)
-    save(fig, "anapole", theme)
+    for key, col, ls, label in (("Cp_only", electric, "--", "Electric term p"),
+                                 ("CT", toroidal, ":", "Toroidal term T"),
+                                 ("Cp_exact", exact, "-", "Exact electric dipole")):
+        b.semilogy(lam, np.array(d[key]) * 1e-6, color=col, ls=ls, lw=2.3 if key == "Cp_exact" else 1.65, label=label)
+    i = np.argmin(abs(lam - m["at_nm"]))
+    b.axvline(lam[i], color=T["ref"], ls="--", lw=1, zorder=1)
+    b.plot(lam[i], d["Cp_exact"][i] * 1e-6, "o", ms=5, color=exact)
+    b.text(lam[i] + 4, 0.0065, f"{lam[i]:.1f} nm", ha="left", va="top", fontsize=11, color=exact)
+    b.set(xlabel="Wavelength (nm)", ylabel="Cross-section (µm²)", xlim=(550, 750),
+          xticks=[550, 600, 650, 700, 750], ylim=(0.0005, 0.7))
+    b.grid(axis="x", visible=False)
+    b.set_title("(b)  Dipole scattering")
+    b.legend(loc="lower left", fontsize=11.5, labelspacing=0.38, handlelength=2.0)
+    # Atlas stacks the two panels on narrow screens. Crop the same canvas at the gutter.
+    if theme == "dark":
+        for name, left, right in (("field", 0, 5), ("spectrum", 5, 11.25)):
+            save_svg(fig, HERE / f"disk-{name}.svg", bbox_inches=Bbox.from_extents(left, 0, right, 4.7),
+                     facecolor="auto")
+    save_svg(fig, HERE / f"anapole-{theme}.svg", facecolor="auto")
+    plt.close(fig)
 
 
 def mie(theme):

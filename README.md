@@ -4,50 +4,18 @@
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-257de0)](LICENSE)
 [![Runs on GPU or CPU](https://img.shields.io/badge/runs%20on-GPU%20or%20CPU-257de0)](#install)
 
-**Find out why a nanoparticle scatters light, or why it does not.** Give this Python package the electric field inside a particle, from MEEP, Lumerical or Mie theory. It splits the scattered light into multipoles and tells you whether there is an anapole.
+**elyvris-multipoles** calculates multipole scattering cross-sections from electric fields exported by Meep or Lumerical. Its anapole indicator reports candidate wavelengths, a confidence level and the tests behind each result.
 
-**New here?** [Getting started](GETTING-STARTED.md) explains everything step by step, also if you have never used Python or GitHub.
-
-**Tried it?** Tell us how it went with the [feedback form](https://github.com/diogo-poeta/elyvris-multipoles/issues/new?template=feedback.yml): what worked, what didn't, what you would need. If the package is useful to you, a ⭐ star on this repository helps other people in nanophotonics find it.
+[Installation guide](GETTING-STARTED.md#2-install-it) · [Sphere example](#try-it) · [Validation](docs/results/README.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/results/anapole-dark.svg">
-  <img src="docs/results/anapole-light.svg" alt="Left: electric field loops inside a silicon disk at 635 nm. Right: the electric dipole and the toroidal dipole each scatter light, but together they nearly cancel at 635 nm." width="100%">
+  <img src="docs/results/anapole-light.svg" alt="At 634.6 nm the midplane field forms two loops. The exact electric-dipole cross-section drops below both individual terms." width="100%">
 </picture>
 
-*An anapole in a silicon disk (310 nm wide, 50 nm high, in air), simulated with MEEP. Left: at 635 nm the field forms two loops inside the disk (lines: field direction at one instant; colour: strength relative to the incoming light). Right: the electric dipole p and the toroidal dipole T each scatter light, but at 635 nm they nearly cancel, and the electric dipole channel goes almost dark. Particle from Hinamoto and Fujii (2021).*
+*Silicon disk in air, 310 nm across and 50 nm thick, simulated in Meep. The marker identifies the sampled wavelength used for the field map. Colour gives the relative field magnitude and arrows trace the in-plane field at one phase. [Geometry and mesh study](study/menp_disk/README.md).*
 
 The package is based on [MENP](https://github.com/Hinamoooon/MENP) by T. Hinamoto and M. Fujii (*OSA Continuum* **4**, 1640 (2021), [doi:10.1364/OSAC.425189](https://doi.org/10.1364/OSAC.425189)). It is not an official MENP release.
-
-| | MENP | elyvris-multipoles |
-|---|---|---|
-| Language | MATLAB | Python, on an NVIDIA GPU or any CPU |
-| Multipoles | dipoles, quadrupoles, toroidal dipole | the same, plus exact orders of any degree (octupoles and above) |
-| Surroundings | free space | air, water, glass or any lossless medium |
-| Reads fields from | Lumerical script, or a `.mat` file | Lumerical `.mat`, MEEP `.h5` and `.npz`, or your own arrays |
-| Anapoles | phase of p and T | automatic search, with a confidence level and the reason |
-| Magnetic quadrupole | typo in one component (Qᵐ_xz) | corrected ([details](MENP-REVIEW.md)) |
-
-## Does it work?
-
-Every check compares the package with an answer obtained in another way. All of them are theory or simulation, not laboratory measurements. The figures, the method and the limits are on the **[results page](docs/results/README.md)**.
-
-| Check | Compared with | Result |
-|---|---|---|
-| Sphere in air, water and glass | Mie theory | equal to 12 digits or more |
-| MENP's own demo particles | MENP's published output | equal to the digits in its files |
-| Particle turned by 90° | the same particle, not turned | unchanged (MENP changes by up to 116 %) |
-| Cylinder, all orders up to 4 | power through a box in MEEP | within 0.13 % at every wavelength |
-| Sphere with n = 4, simulated with MEEP | Gurvitz et al. 2019 and Mie theory | four anapoles within 0.7 %, closer with smaller cells |
-| Silicon disk, simulated with MEEP | MENP's Lumerical fields | anapole at 637.9 nm against 634.9 nm |
-| TiO₂ rectangles, simulated with MEEP | Poeta et al. 2024 (Lumerical and MENP) | same trend with width, 3.5 nm higher on average |
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/results/flux-dark.svg">
-  <img src="docs/results/flux-light.svg" alt="Total scattering of a cylinder from the multipole sum and from MEEP. With octupoles the difference is at most 0.5 percent." width="100%">
-</picture>
-
-*The sum of the multipoles must equal all the light the particle scatters. Here the second number comes from MEEP alone, which adds up the power crossing a closed box. Dipoles and quadrupoles miss up to 26 %. With the octupoles, which MENP does not compute, the difference is at most 0.5 %. Silicon-like cylinder (n = 3.87, 252 nm wide, 367 nm high, in air) from Canós Valero et al. (2021).*
 
 ## Install
 
@@ -57,13 +25,13 @@ With Python 3.10 or newer (on Windows, write `py -m pip` instead of `pip`):
 pip install elyvris-multipoles
 ```
 
-With an NVIDIA graphics card, add CuPy and the NVIDIA files it needs (close to 2 GB). It is [8 to 18 times faster](GETTING-STARTED.md#5-make-it-faster-with-a-graphics-card-optional), with the same results:
+For CUDA 12 on a compatible NVIDIA GPU, install CuPy as well. On an RTX 5070 laptop the multipole calculation ran [8–18 times faster than on the CPU](GETTING-STARTED.md#5-make-it-faster-with-a-graphics-card-optional) for the tested grids. This excludes the field simulation and file input.
 
 ```bash
 pip install "cupy-cuda12x[ctk]"
 ```
 
-To read MEEP `.h5` and Lumerical MATLAB v7.3 files, add `pip install h5py`. Trouble installing? See [If something goes wrong](GETTING-STARTED.md#6-if-something-goes-wrong).
+Install `h5py` to read Meep `.h5` and Lumerical MATLAB v7.3 files. See [installation troubleshooting](GETTING-STARTED.md#6-if-something-goes-wrong).
 
 ## Try it
 
@@ -96,20 +64,52 @@ STRONG: ED-channel suppression with p-T cancellation at 550.0 nm (band 550.0-550
         C_D dip at 550.0 nm
 ```
 
-**Next:** the [guide](elyvris_multipoles/README.md) works through a MEEP simulation of a cylinder step by step, and shows how to read your own files.
+This example samples 41 wavelengths at 5 nm intervals. The [beginner guide](GETTING-STARTED.md#3-your-first-result) uses 2 nm intervals, resolving a cancellation minimum at 548 nm. Both grids put the exact dipole minimum at 550 nm.
 
-## More
+## Comparison with MENP
 
-- [Results](docs/results/README.md): what was checked, how, and what is still open.
+| | MENP | elyvris-multipoles |
+|---|---|---|
+| Language | MATLAB | Python, on an NVIDIA GPU or any CPU |
+| Multipoles | dipoles, quadrupoles, toroidal dipole | the same, plus exact orders of any degree (octupoles and above) |
+| Surroundings | free space | air, water, glass or any lossless medium |
+| Reads fields from | Lumerical script, or a `.mat` file | Lumerical `.mat`, MEEP `.h5` and `.npz`, or your own arrays |
+| Anapoles | phase of p and T | automatic search, with a confidence level and the reason |
+| Magnetic quadrupole | typo in one component (Qᵐ_xz) | corrected ([details](MENP-REVIEW.md)) |
+
+## Validation
+
+The [validation results](docs/results/README.md) compare numerical calculations. The comparisons below do not include laboratory measurements.
+
+| Check | Compared with | Result |
+|---|---|---|
+| Sphere in air, water and glass | Mie theory | agreement to at least 12 digits |
+| MENP's own demo particles | MENP's published output | equal to the digits in its files |
+| Rotation by 90° | Original orientation | Total cross-section unchanged within numerical precision (up to 116% change in MENP) |
+| Cylinder, all orders up to 4 | power through a box in MEEP | within 0.13 % at every wavelength |
+| Sphere with n = 4, simulated with MEEP | Gurvitz et al. 2019 and Mie theory | four anapoles within 0.7 %, closer with smaller cells |
+| Silicon disk in Meep | MENP’s Lumerical fields | Minimum of the multipole sum at 637.9 vs 634.9 nm. Electric-dipole minimum at 636.8 vs 634.1 nm. |
+| TiO₂ rectangles, simulated with MEEP | Poeta et al. 2024 (Lumerical and MENP) | same trend with width, 3.5 nm higher on average |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/results/flux-dark.svg">
+  <img src="docs/results/flux-light.svg" alt="Total scattering of a cylinder from the multipole sum and from MEEP. With octupoles the difference is at most 0.5 percent." width="100%">
+</picture>
+
+*Cylinder in air, n = 3.87, diameter 252 nm, height 367 nm (Canós Valero et al., 2021). Compared with the flux through a closed box in Meep, the maximum difference falls from 26% at order 2 to 0.5% at order 3 and 0.13% at order 4.*
+
+## Documentation
+
+- [Meep cylinder tutorial and field import](elyvris_multipoles/README.md)
 - [Tests](tests/README.md): what each automatic test measures and its limit.
 - [Review of MENP](MENP-REVIEW.md): the code errors found and how large their effect is.
 - [Plan](PLAN.md): the design decisions and the formulas, with sources.
 
 ## Feedback and contributing
 
-Feedback from people who ran it, on their own particles, is the most useful help right now: [feedback form](https://github.com/diogo-poeta/elyvris-multipoles/issues/new?template=feedback.yml). Problems and ideas: [issues](https://github.com/diogo-poeta/elyvris-multipoles/issues/new/choose). Code: [CONTRIBUTING.md](CONTRIBUTING.md).
+If a result looks wrong, include the solver, surrounding medium and wavelength range in your [report](https://github.com/diogo-poeta/elyvris-multipoles/issues/new/choose). Keep confidential field files private.
 
-For companies: multipole and anapole analysis of your own structures, UV nanostructures and coatings, as a project: see [Work with me](https://diogo-poeta.github.io/elyvris/services.html).
+[Contribution guide](CONTRIBUTING.md) · [Thin-film reviews](https://diogo-poeta.github.io/elyvris/services.html)
 
 ## Citation
 

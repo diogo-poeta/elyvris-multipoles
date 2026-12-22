@@ -135,7 +135,7 @@ The package is MIT, like MENP. The parts translated from MENP keep MENP's MIT no
     - the energy inside the disk peaks at 641 nm;
     - the magnitudes match (|p| = |kT|) at about 645 nm.
 
-    So a real (lossy, non-spherical) anapole is a band of about 20 nm, not a point. The indicator reports this spread as a band.
+    For this disk the five diagnostics span roughly 20 nm. The indicator reports a band based on its acceptance criteria. The width depends on the particle and the sampled wavelengths.
 - **V5. MEEP runs** (`tools/meep_*.py`, `tests/test_meep.py`).
   - **Sphere, 2 Dec 2026:** n = 4, radius 90 nm, air, 600–1000 nm, cells of 20, 10 and 6.7 nm.
     - The current comes from MEEP's polarisation P = D − ε₀E (the `P=` option). (ε − 1)E gave 5–97 % errors, because the normal E is interpolated across the surface.

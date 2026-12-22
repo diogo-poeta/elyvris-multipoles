@@ -93,7 +93,7 @@ def plot(runs):
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(9, 8), sharex=True, gridspec_kw={"height_ratios": [2, 1]})
     for k, lab, st in (("Csum", "total (sum of exact multipoles)", "k-"), ("flux", "total, MEEP flux", "k:"),
                        ("Cp_only", "p (electric dipole only)", "C0--"), ("CT", "T (toroidal dipole)", "C1--"),
-                       ("Cp", "p + T (exact electric dipole)", "C0-"), ("Cm", "m (magnetic dipole)", "C2-"),
+                       ("Cp", "Exact electric dipole", "C0-"), ("Cm", "m (magnetic dipole)", "C2-"),
                        ("CQe", "Qe (electric quadrupole)", "C3-"), ("CQm", "Qm (magnetic quadrupole)", "C4-")):
         a1.plot(lam, best[k], st, label=lab)
     for r, o in runs.items():

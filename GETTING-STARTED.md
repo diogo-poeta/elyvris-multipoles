@@ -1,6 +1,6 @@
 # Getting started
 
-This guide is for everyone, also if you have never used Python or GitHub. You do not need a special computer, and you do not need to pay for anything. Plan about 15 minutes.
+This example finds an electric anapole in a sphere using Mie theory. You need Python and a terminal. The calculation runs on a CPU, with optional NVIDIA GPU support.
 
 1. [Why we made this](#1-why-we-made-this)
 2. [Install it](#2-install-it)
@@ -8,7 +8,7 @@ This guide is for everyone, also if you have never used Python or GitHub. You do
 4. [Use your own simulation](#4-use-your-own-simulation)
 5. [Make it faster with a graphics card](#5-make-it-faster-with-a-graphics-card-optional)
 6. [If something goes wrong](#6-if-something-goes-wrong)
-7. [Finding your way on GitHub](#7-finding-your-way-on-github)
+7. [Finding your way on GitHub](#7-finding-your-way-on-github) (optional)
 
 ## 1. Why we made this
 
@@ -50,32 +50,30 @@ The simulations are still the slow part: those nine took about 9 hours of comput
 
 ## 2. Install it
 
-You will type a few commands in a window called the **terminal**. Copy each line, paste it, and press Enter.
+Run each command in a terminal. The examples below use Python 3.10 or later.
 
 ### On Windows
 
-1. **Get Python.** Go to [python.org/downloads](https://www.python.org/downloads/), download the installer and open it. If it asks questions, the suggested answers are fine.
+1. **Get Python.** Go to [python.org/downloads](https://www.python.org/downloads/), download the installer and open it.
 2. **Open the terminal.** Press the Windows key, type `terminal`, and press Enter.
-3. **Check that Python is there:**
+3. **Check your Python version.**
 
    ```
    py --version
    ```
 
    You should see something like `Python 3.13.1`. Version 3.10 or newer is fine.
-4. **Install the package.** This also installs the free tools it needs:
+4. **Install the package and Matplotlib.**
 
    ```
    py -m pip install matplotlib elyvris-multipoles
    ```
 
-   Wait until the text stops moving. A line that starts with `Successfully installed` means it worked.
-
 ### On a Mac or Linux
 
 1. **Get Python** if you do not have it: [python.org/downloads](https://www.python.org/downloads/). Most Linux systems already have it.
 2. **Open the terminal.** On a Mac, press Cmd + Space, type `terminal`, and press Enter.
-3. **Make a separate space for it, and install.** One line at a time:
+3. **Create a virtual environment and install the package.**
 
    ```
    python3 -m venv elyvris
@@ -88,14 +86,14 @@ You will type a few commands in a window called the **terminal**. Copy each line
 ### Check it
 
 ```
-py -c "import elyvris_multipoles as em; print('It works! Version', em.__version__)"
+py -c "import elyvris_multipoles as em; print(em.__version__)"
 ```
 
-You should see `It works! Version 0.1.0`.
+The command prints the installed version number.
 
 ## 3. Your first result
 
-We will find an anapole in a small sphere. No simulation program is needed.
+The first calculation uses a 102 nm radius sphere with refractive index 4 in air.
 
 1. Open a simple text editor, such as Notepad.
 2. Copy the code below and paste it there. (On GitHub, the two small squares at the top right of the code copy all of it.)
@@ -114,35 +112,35 @@ import numpy as np
 import matplotlib.pyplot as plt
 import elyvris_multipoles as em
 
-# 1. The particle: a sphere in air, and the colours of light to try
+# 1. Sphere in air and vacuum wavelengths
 radius = 102e-9                                   # 102 nm, written in metres
 index = 4.0                                       # refractive index of the sphere
 wavelength = np.linspace(450e-9, 650e-9, 101)     # 450 to 650 nm
 
-# 2. The light inside the sphere (exact theory, so no simulation program is needed)
+# 2. Internal field from Mie theory
 points, weights = em.mie.sphere_quadrature(radius, n_r=20, n_theta=20, n_phi=16)
 E = em.mie.fields(points, wavelength, radius, index, 1.0, "inside")
 n = np.full((1, 1), complex(index))
 frequency = em.C0 / wavelength
 
-# 3. Split the scattered light into its parts, and look for an anapole
+# 3. Evaluate the exact channel and the toroidal approximation separately
 parts = em.multipoles_points(points, weights, frequency, E, (n, n, n), method="exact")
 split = em.multipoles_points(points, weights, frequency, E, (n, n, n), method="toroidal")
 for anapole in em.find_anapoles(parts, split, frequency):
     print(anapole.summary())
 
-# 4. Draw the result: on the left all the parts, on the right the proof
+# 4. Compare multipole cross-sections and the electric-dipole terms
 fig, (left, right) = plt.subplots(1, 2, figsize=(12, 5))
 names = {"Cp": "Electric dipole", "Cm": "Magnetic dipole", "CQe": "Electric quadrupole", "CQm": "Magnetic quadrupole"}
 for key, name in names.items():
     left.plot(wavelength * 1e9, parts[key] * 1e12, label=name)
-right.semilogy(wavelength * 1e9, split["Cp"] * 1e12, label="p alone")
-right.semilogy(wavelength * 1e9, split["CT"] * 1e12, label="T alone")
-right.semilogy(wavelength * 1e9, parts["Cp"] * 1e12, label="Both together")
+right.semilogy(wavelength * 1e9, split["Cp"] * 1e12, "--", color="#6a4d95", label="Electric term p")
+right.semilogy(wavelength * 1e9, split["CT"] * 1e12, ":", color="#414853", label="Toroidal term T")
+right.semilogy(wavelength * 1e9, parts["Cp"] * 1e12, color="#995500", label="Exact electric dipole")
 right.set_ylim(1e-5, 1)
 for ax in (left, right):
     ax.set_xlabel("Wavelength (nm)")
-    ax.set_ylabel("Scattered light (µm²)")
+    ax.set_ylabel("Cross-section (µm²)")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.18), ncol=2)
 plt.savefig("first_anapole.png", dpi=150, bbox_inches="tight")
 print("Picture saved: first_anapole.png")
@@ -150,7 +148,7 @@ print("Picture saved: first_anapole.png")
 
 The same code is in [`examples/first_anapole.py`](examples/first_anapole.py).
 
-**What you should see.** The first line is the answer:
+The program prints the candidate wavelength and the individual checks.
 
 ```
 STRONG: ED-channel suppression with p-T cancellation at 550.0 nm (band 548.0-550.0 nm)
@@ -172,25 +170,27 @@ In plain words: at 550 nm, which is green light, the sphere has a clear anapole.
 | p and T are equally strong and opposite, so they cancel | Yes. At 548 nm each one alone would scatter 0.014 µm², and their phases are opposite | lines B1 and B2 |
 | There is still light inside | Yes, up to 2.4 times the incoming light | second picture below |
 
-Line D says that splitting the light into p and T works well for a sphere of this size. It is an approximation, which is why p and T cancel at 548 nm and the exact calculation says 550 nm.
+The other multipoles are not zero at 550 nm, so the sphere still scatters a little light.
 
-The program also saves a picture, `first_anapole.png`, in the same folder. It has the same curves as this one:
+The second calculation resolves the Cartesian electric term *p* and the toroidal term *T*. Their contributions to the radiated field are nearly equal and opposite near the dip. B1 tests the residual amplitude and B2 checks the phase. The approximation gives its closest cancellation at **548 nm**. Line D reports the difference between the approximate and exact descriptions.
+
+The script writes `first_anapole.png` using 101 wavelengths at 2 nm intervals. The figure below uses a finer grid of 401 wavelengths over the same range.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/guide/first-anapole-dark.svg">
-  <img src="docs/guide/first-anapole-light.svg" alt="Left: light scattered by a sphere, split into four multipoles; the electric dipole falls to zero at 550 nm. Right: p alone and T alone both scatter light at 550 nm, but both together fall to almost zero." width="100%">
+  <img src="docs/guide/first-anapole-light.svg" alt="Four multipole cross-sections and a log-scale comparison of the exact dipole with its electric and toroidal terms. The exact curve dips near 550 nm." width="100%">
 </picture>
 
-*Left: each line is one part of the light that the sphere scatters. The thick line, the electric dipole, falls to zero at 550 nm. The other parts are not zero there, so the sphere still scatters a little. Right: the proof. Each step on this scale is 10 times more light. At 550 nm, p alone and T alone would both scatter light, but both together scatter almost nothing. Near 570 nm p alone is zero too, but that is not an anapole: T is still there, and the sphere scatters.*
+*The minimum near 570 nm belongs to the Cartesian term alone. The exact electric-dipole channel still scatters at that wavelength.*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/guide/light-inside-dark.svg">
-  <img src="docs/guide/light-inside-light.svg" alt="Electric-dipole part of the light at 550 nm: strong loops inside the sphere, and no scattered light outside." width="70%">
+  <img src="docs/guide/light-inside-light.svg" alt="The electric-dipole field forms two loops inside the sphere at 550 nm. Its scattered field outside is very weak." width="100%">
 </picture>
 
-*The electric-dipole part of the light at 550 nm, in a cut through the middle of the sphere. Inside, the field runs in two loops and is up to 2.4 times as strong as the incoming light. Outside, the light scattered by this part is zero. The incoming light is not drawn. This is a calculation with exact (Mie) theory, not a measurement.*
+*Midplane section of the electric-dipole field at 550 nm from Mie theory. The field inside reaches 2.4 times the incident amplitude. Outside, only the scattered field of this channel is shown.*
 
-**Now play with it.** Change `radius = 102e-9` to `110e-9` and run it again. The anapole moves to a longer wavelength: from 550 to 593 nm.
+Increasing `radius` to `110e-9` moves the minimum to about 593 nm. Use a finer wavelength grid to resolve it.
 
 ## 4. Use your own simulation
 
@@ -212,7 +212,7 @@ Large files need one more tool: `py -m pip install h5py`.
 
 ## 5. Make it faster with a graphics card (optional)
 
-Everything above works on any computer. With an **NVIDIA** graphics card, the calculation is much faster, and you do not have to change your code.
+CuPy enables GPU processing on supported NVIDIA systems. The benefit depends on grid size and the number of wavelengths.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/guide/speed-dark.svg">
@@ -229,9 +229,7 @@ Everything above works on any computer. With an **NVIDIA** graphics card, the ca
 | 80 × 80 × 80 | 39 s | 2.1 s | 18 times |
 | 100 × 100 × 100 | 74 s | 4.3 s | 17 times |
 
-- **Is the answer the same?** Yes. The two agree to about 15 digits.
-- **When is it worth it?** For one small particle, the CPU is fine: it takes less than a second, up to a few seconds. The GPU helps with fine grids, or when you compare many shapes.
-- **What is not included:** the time to simulate the light and to read the file. The first GPU run also takes a second or two longer, while the card gets ready.
+For these benchmarks the CPU and GPU results agreed to about 15 digits. The timings exclude file input, the field simulation and GPU initialisation. On small grids the initialisation cost can exceed the calculation time.
 
 To use the card, update its NVIDIA driver, then type:
 
@@ -245,9 +243,9 @@ This downloads close to 2 GB, so it takes a while. Then check it:
 py -c "import cupy; print(cupy.arange(4).sum())"
 ```
 
-If you see `6`, the card is ready, and the package will use it from now on. To go back to the processor, add `gpu=False`, for example `em.multipoles(**fields, gpu=False)`.
+A result of `6` confirms that CuPy ran the test. To run the multipole calculation on the CPU, pass `gpu=False`, as in `em.multipoles(**fields, gpu=False)`.
 
-Macs do not have NVIDIA cards today, so there the package uses the processor.
+On macOS, use the CPU installation above.
 
 ## 6. If something goes wrong
 
@@ -255,18 +253,19 @@ Macs do not have NVIDIA cards today, so there the package uses the processor.
 |---|---|
 | `py` is not recognised | Python is not installed, or the terminal was open before you installed it. Close the terminal, open it again, and repeat step 3. |
 | The Microsoft Store opens when you type `python` | Type `py` instead. |
-| `externally-managed-environment` (Linux, Mac) | You skipped the separate space. Type the three lines for Mac and Linux, starting with `python3 -m venv elyvris`. |
+| `externally-managed-environment` (Linux, Mac) | Create and activate a virtual environment using the commands under [Mac or Linux](#on-a-mac-or-linux), then install the package inside it. |
 | A long red text about building or compiling `scipy` or `numpy` | Your Python may be too new for these tools. Install an older one, such as 3.13, and use `py -3.13` instead of `py`. |
 | `No module named 'elyvris_multipoles'` | The install went to a different Python. Run the install command again, with the same word (`py` or `python`) that you use to run your file. |
 | `can't open file 'first_anapole.py'` | The terminal is looking in another folder. Type `cd`, a space, then drag the folder into the window and press Enter. Also check that the file is not called `first_anapole.py.txt`. |
 | An error that mentions `cupy`, `CUDA` or `nvrtc` | The graphics card is not set up. Remove CuPy with `py -m pip uninstall cupy-cuda12x`, and everything works on the processor again. |
-| Something else | [Tell us](https://github.com/diogo-poeta/elyvris-multipoles/issues). Copy the last lines of the message and say which computer you have. No question is too simple. |
+| Another error | [Open an issue](https://github.com/diogo-poeta/elyvris-multipoles/issues) with your operating system, Python version and the last lines of the error. Remove private paths or data. |
 
-**To update** to the newest version, run the install command again with `--force-reinstall --no-deps` at the end. **To remove it:** `py -m pip uninstall elyvris-multipoles`.
+To update, run `py -m pip install --upgrade elyvris-multipoles`. To uninstall, run `py -m pip uninstall elyvris-multipoles`. On macOS or Linux, use `python` in the active environment.
 
 ## 7. Finding your way on GitHub
 
-GitHub is a website where people share code. It can look crowded, but you only need four things:
+<details>
+<summary>Where to find files, downloads and issues</summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/guide/page-map-dark.svg">
@@ -277,6 +276,8 @@ GitHub is a website where people share code. It can look crowded, but you only n
 
 You do not need an account to read or download. You need a free one to ask a question under Issues.
 
-**Where to go next:** [the results](docs/results/README.md) show how we checked that the package is right, and the [longer guide](elyvris_multipoles/README.md) goes through a real simulation.
+</details>
+
+[Validation results](docs/results/README.md) · [Meep cylinder tutorial](elyvris_multipoles/README.md)
 
 This project is made with the assistance of artificial intelligence.
